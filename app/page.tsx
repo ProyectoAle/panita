@@ -3,11 +3,11 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { DEMO_FRAGANCIAS, DEMO_RESENAS } from '@/lib/demo-data'
-import { getFragranceImage, getHeroBackground } from '@/lib/images'
+import { getFragranceImage, HERO_IMAGES } from '@/lib/images'
 import { CinematicHero } from '@/components/CinematicHero'
+import { VideoHero } from '@/components/VideoHero'
 import { FragranceCard } from '@/components/ui/FragranceCard'
 import { ReviewCard } from '@/components/ui/ReviewCard'
-import { Search } from 'lucide-react'
 
 const TRENDING_TABS = ['Populares', 'Árabe', 'Nicho', 'En Bissoux']
 
@@ -28,33 +28,15 @@ export default function Home() {
   return (
     <main className="overflow-x-hidden bg-white selection:bg-black selection:text-white">
 
-      {/* ── HERO 1 — PRINCIPAL ── */}
-      <CinematicHero
-        height="100vh"
-        bgColor="black"
-        bgImage={getHeroBackground('dark luxury perfume night')}
-        bgImageOverlay={0.5}
-        productImage={getFragranceImage('Sauvage', 'Dior', '800x800')}
-        productSize={480}
-        backdropText="BISSOUX"
+      {/* ── HERO 1 — VIDEO PRINCIPAL ── */}
+      <VideoHero
+        youtubeId="W0Cxdr63hQQ"
         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
         headline={"Una fragancia\npara cada historia."}
-        subheadline={"37.000+ fragancias · Comunidad paraguaya ·\nTienda oficial"}
+        subheadline={"37.000+ fragancias · Comunidad paraguaya · Tienda oficial"}
         ctaText="Explorar catálogo"
         ctaHref="/enciclopedia"
-        ctaStyle="outline-white"
-        textPosition="left"
-        productPosition="right"
-      >
-        <div className="relative max-w-md mt-6 group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50 group-focus-within:text-white transition-colors" />
-          <input 
-            type="text" 
-            placeholder="Buscar fragancias, notas, marcas..."
-            className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-white/50 px-12 py-3 focus:outline-none focus:border-white transition-all font-sans text-sm rounded-none"
-          />
-        </div>
-      </CinematicHero>
+      />
 
       {/* ── STRIP DE CONFIANZA ── */}
       <div className="bg-white border-b border-[#E8E8E8] h-[80px] flex items-center">
@@ -71,9 +53,9 @@ export default function Home() {
       {/* ── HERO 2 — FRAGANCIAS DESTACADAS ── */}
       <CinematicHero
         height="80vh"
-        bgColor="white"
-        productImage={getFragranceImage('Good Girl', 'Carolina Herrera', '800x800')}
-        productSize={380}
+        bgColor="black"
+        bgImage="https://i.pinimg.com/1200x/fc/c6/56/fcc6564b0cb277cea5abd745a5c4ea53.jpg"
+        bgImageOverlay={0.45}
         backdropText="TENDENCIAS"
         overline="ESTA SEMANA EN PARAGUAY"
         headline="Las más buscadas."
@@ -111,10 +93,8 @@ export default function Home() {
       <CinematicHero
         height="90vh"
         bgColor="black"
-        bgImage={getHeroBackground('perfume mist fog elegant')}
-        bgImageOverlay={0.6}
-        productImage={getFragranceImage('Flowerbomb', 'Viktor Rolf', '800x800')}
-        productSize={360}
+        bgImage="/images/bleu-chanel-silk.png"
+        bgImageOverlay={0.35}
         backdropText="FINDER"
         overline="¿NO SABÉS QUÉ ELEGIR?"
         headline={"Encontrá tu perfume\nideal en 5 preguntas."}
@@ -125,7 +105,7 @@ export default function Home() {
         productPosition="center"
       >
         <div className="flex justify-center mt-6">
-          <Link href="/asistente" className="font-sans text-[12px] tracking-wide text-white/70 hover:text-white border-b border-white/30 hover:border-white pb-1 transition-all">
+          <Link href="/asistente" className="font-sans text-[12px] tracking-wide text-white/60 hover:text-white border-b border-white/30 hover:border-white pb-1 transition-all">
             O hablar con el asistente de IA →
           </Link>
         </div>
@@ -134,9 +114,9 @@ export default function Home() {
       {/* ── HERO 4 — DISPONIBLES EN PARAGUAY ── */}
       <CinematicHero
         height="80vh"
-        bgColor="white"
-        productImage={getFragranceImage('Oud for Glory', 'Lattafa', '800x800')}
-        productSize={340}
+        bgColor="black"
+        bgImage="/images/perfumes-group.png"
+        bgImageOverlay={0.4}
         backdropText="PARAGUAY"
         overline="STOCK CONFIRMADO"
         headline="Conseguilos ahora."
@@ -158,33 +138,31 @@ export default function Home() {
       {/* ── HERO 5 — CATEGORÍAS (3 paneles) ── */}
       <section className="h-screen w-full flex flex-col md:flex-row bg-black">
         {/* Panel Diseñador */}
-        <Link href="/enciclopedia?categoria=diseñador" className="relative flex-1 group overflow-hidden border-r border-[#2A2A2A] transition-[flex] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:flex-[1.5]">
-          <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${getHeroBackground('designer perfume luxury')})` }} />
-          <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500" />
+        <Link href="/enciclopedia?categoria=diseñador" className="relative flex-1 group overflow-hidden border-r border-white/10 transition-[flex] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:flex-[1.5]">
+          <div className="absolute inset-0 bg-cover bg-center grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" style={{ backgroundImage: `url(${HERO_IMAGES[4]})` }} />
+          <div className="absolute inset-0 bg-black/55 group-hover:bg-black/30 transition-colors duration-500" />
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif font-bold text-white/[0.04] text-[8vw] select-none z-10 w-full">DISEÑADOR</div>
-             <img src={getFragranceImage('Bleu de Chanel', 'Chanel', '600x600')} alt="Diseñador" className="w-48 relative z-20 mb-8 transition-transform duration-700 group-hover:-translate-y-4" />
-             <span className="font-sans text-[11px] tracking-[0.3em] text-white border border-white/30 px-6 py-2 uppercase relative z-20">Diseñador</span>
+             <img src={getFragranceImage('Bleu de Chanel', 'Chanel', '600x600')} alt="Diseñador" className="w-48 relative z-20 mb-8 transition-transform duration-700 group-hover:-translate-y-4 drop-shadow-2xl" />
+             <span className="font-sans text-[11px] tracking-[0.3em] text-white border border-white/40 px-6 py-2 uppercase relative z-20">Diseñador</span>
           </div>
         </Link>
         {/* Panel Árabe */}
-        <Link href="/enciclopedia?categoria=arabe" className="relative flex-1 group overflow-hidden border-r border-[#2A2A2A] transition-[flex] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:flex-[1.5]">
-          <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${getHeroBackground('arabic oud perfume')})` }} />
-          <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500" />
+        <Link href="/enciclopedia?categoria=arabe" className="relative flex-1 group overflow-hidden border-r border-white/10 transition-[flex] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:flex-[1.5]">
+          <div className="absolute inset-0 bg-cover bg-center bg-[center_20%] grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" style={{ backgroundImage: `url('/images/asad-elixir.png')` }} />
+          <div className="absolute inset-0 bg-black/55 group-hover:bg-black/30 transition-colors duration-500" />
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif font-bold text-white/[0.04] text-[8vw] select-none z-10 w-full">ÁRABE</div>
-             <img src={getFragranceImage('Amber Oud', 'Al Haramain', '600x600')} alt="Árabe" className="w-48 relative z-20 mb-8 transition-transform duration-700 group-hover:-translate-y-4" />
-             <span className="font-sans text-[11px] tracking-[0.3em] text-white border border-white/30 px-6 py-2 uppercase relative z-20">Árabe</span>
+             <span className="font-sans text-[11px] tracking-[0.3em] text-white border border-white/40 px-6 py-2 uppercase relative z-20">Árabe</span>
           </div>
         </Link>
         {/* Panel Nicho */}
         <Link href="/enciclopedia?categoria=nicho" className="relative flex-1 group overflow-hidden transition-[flex] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:flex-[1.5]">
-          <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${getHeroBackground('niche perfume artisan')})` }} />
-          <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors duration-500" />
+          <div className="absolute inset-0 bg-cover bg-center grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" style={{ backgroundImage: `url('/images/creed-rock.png')` }} />
+          <div className="absolute inset-0 bg-black/55 group-hover:bg-black/30 transition-colors duration-500" />
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif font-bold text-white/[0.04] text-[8vw] select-none z-10 w-full">NICHO</div>
-             <img src={getFragranceImage('Aventus', 'Creed', '600x600')} alt="Nicho" className="w-48 relative z-20 mb-8 transition-transform duration-700 group-hover:-translate-y-4" />
-             <span className="font-sans text-[11px] tracking-[0.3em] text-white border border-white/30 px-6 py-2 uppercase relative z-20">Nicho</span>
+             <span className="font-sans text-[11px] tracking-[0.3em] text-white border border-white/40 px-6 py-2 uppercase relative z-20">Nicho</span>
           </div>
         </Link>
       </section>
@@ -192,12 +170,13 @@ export default function Home() {
       {/* ── HERO 6 — RESEÑAS COMUNIDAD ── */}
       <CinematicHero
         height="80vh"
-        bgColor="white"
-        productImage={getFragranceImage('Black Opium', 'YSL', '800x800')}
-        productSize={320}
+        bgColor="black"
+        bgImage="/images/givenchy-mountain.jpg"
+        bgImageOverlay={0.35}
         backdropText="COMUNIDAD"
         overline="LO QUE DICE PARAGUAY"
         headline={"Reseñas reales,\nde tu comunidad."}
+        ctaStyle="outline-white"
         textPosition="left"
         productPosition="right"
       />
@@ -219,9 +198,7 @@ export default function Home() {
       {/* ── HERO 7 — TIENDA BISSOUX CTA ── */}
       <CinematicHero
         height="100vh"
-        bgColor="black"
-        bgImage={getHeroBackground('perfume store luxury dark')}
-        bgImageOverlay={0.55}
+        bgColor="white"
         productImage={getFragranceImage('Sauvage', 'Dior', '800x800')}
         productSize={460}
         backdropText="TIENDA"
@@ -230,14 +207,14 @@ export default function Home() {
         subheadline={"Perfumes de nicho, diseñador y árabe.\nEnvíos a todo Paraguay."}
         ctaText="Ver tienda"
         ctaHref="/tienda"
-        ctaStyle="outline-white"
+        ctaStyle="outline-black"
         textPosition="left"
         productPosition="right"
       >
-        <ul className="mt-8 space-y-3 font-sans text-[13px] text-white/80">
-          <li className="flex items-center gap-3"><span className="text-white">✦</span> Originales garantizados</li>
-          <li className="flex items-center gap-3"><span className="text-white">✦</span> Dupes premium seleccionados</li>
-          <li className="flex items-center gap-3"><span className="text-white">✦</span> Tarjeta · Transferencia · Efectivo</li>
+        <ul className="mt-8 space-y-3 font-sans text-[13px] text-black/60">
+          <li className="flex items-center gap-3"><span className="text-black">✦</span> Originales garantizados</li>
+          <li className="flex items-center gap-3"><span className="text-black">✦</span> Dupes premium seleccionados</li>
+          <li className="flex items-center gap-3"><span className="text-black">✦</span> Tarjeta · Transferencia · Efectivo</li>
         </ul>
       </CinematicHero>
 
@@ -256,7 +233,7 @@ export default function Home() {
           {Array.from({ length: 6 }).map((_, i) => (
             <a key={i} href="https://instagram.com/bissoux.py" target="_blank" rel="noreferrer" className="aspect-square relative group overflow-hidden bg-[#F5F5F5] border-[0.5px] border-[#E8E8E8]">
               <img 
-                src={getHeroBackground('perfume flatlay')} 
+                src={HERO_IMAGES[i % HERO_IMAGES.length]} 
                 alt="Instagram post" 
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" 
               />

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { DEMO_FRAGANCIAS } from '@/lib/demo-data'
-import { getFragranceImage } from '@/lib/images'
+import { getFragranceImage, HERO_IMAGES } from '@/lib/images'
 import { CinematicHero } from '@/components/CinematicHero'
 import { FragranceCard } from '@/components/ui/FragranceCard'
 import { Fragancia } from '@/types/perfume'
@@ -41,7 +41,7 @@ export default function EnciclopediaPage() {
       {/* ── HERO 1 ── */}
       <CinematicHero
         height="80vh"
-        bgColor="black"
+        bgColor="white"
         productImage={getFragranceImage("La Nuit de l'Homme", "YSL", "800x800")}
         productSize={380}
         backdropText="ENCICLOPEDIA"

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { DEMO_FRAGANCIAS } from '@/lib/demo-data'
-import { getFragranceImage } from '@/lib/images'
+import { getFragranceImage, HERO_IMAGES } from '@/lib/images'
 import { CinematicHero } from '@/components/CinematicHero'
 import { ProductCard } from '@/components/ui/ProductCard'
 
@@ -22,7 +22,7 @@ export default function CatalogoPage() {
       {/* ── HERO 1 ── */}
       <CinematicHero
         height="80vh"
-        bgColor="black"
+        bgColor="white"
         productImage={getFragranceImage('Bleu de Chanel', 'Chanel', '800x800')}
         productSize={420}
         backdropText="CATÁLOGO"
@@ -84,7 +84,7 @@ export default function CatalogoPage() {
           <div className="my-8">
             <CinematicHero
               height="50vh"
-              bgColor="black"
+              bgColor="white"
               productImage={getFragranceImage('Good Girl', 'Carolina Herrera', '800x800')}
               productSize={300}
               backdropText="BISSOUX"
@@ -92,7 +92,7 @@ export default function CatalogoPage() {
               headline={"Originales\ngarantizados."}
               ctaText="Sobre nosotros"
               ctaHref="/sobre-nosotros"
-              ctaStyle="outline-white"
+              ctaStyle="outline-black"
               textPosition="left"
               productPosition="right"
             />
