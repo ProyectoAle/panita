@@ -13,10 +13,10 @@ export function ProductCard({ fragancia }: ProductCardProps) {
   const badgeText = isDupe ? 'DUPE PREMIUM' : 'ORIGINAL';
 
   return (
-    <div className="bg-white border border-[#E8E8E8] overflow-hidden flex flex-col h-full transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(0,0,0,0.1)] group">
+    <div className="bg-white border border-border overflow-hidden flex flex-col h-full transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(0,0,0,0.1)] group">
       <Link href={`/catalogo/${fragancia.slug}`} className="block relative">
         {/* Image Container */}
-        <div className="aspect-square relative bg-white flex items-center justify-center p-6 border-b border-[#E8E8E8]">
+        <div className="aspect-square relative bg-white flex items-center justify-center p-6 border-b border-border">
            <div className="absolute top-3 left-3 z-20 border border-black bg-white px-2 py-1 text-black font-sans text-[9px] tracking-[0.1em] uppercase font-bold">
             {badgeText}
           </div>
@@ -49,7 +49,7 @@ export function ProductCard({ fragancia }: ProductCardProps) {
           </span>
         </div>
 
-        <button className="w-full bg-black text-white py-3 font-sans text-[11px] tracking-[0.1em] uppercase font-medium hover:bg-[#1A1A1A] transition-colors rounded-none">
+        <button className="w-full bg-black text-white py-3 font-sans text-[11px] tracking-[0.1em] uppercase font-medium hover:bg-gray-dark transition-colors rounded-none">
           Agregar al Carrito
         </button>
       </div>

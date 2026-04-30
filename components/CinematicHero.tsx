@@ -76,7 +76,7 @@ export function CinematicHero({
   }
 
   const ctaClasses = {
-    'black': 'bg-black text-white hover:bg-[#1A1A1A]',
+    'black': 'bg-black text-white hover:bg-gray-dark',
     'white': 'bg-white text-black hover:bg-gray-100',
     'outline-black': 'border border-black text-black hover:bg-black hover:text-white',
     'outline-white': 'border border-white text-white hover:bg-white hover:text-black',

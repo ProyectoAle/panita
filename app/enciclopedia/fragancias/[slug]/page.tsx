@@ -28,7 +28,7 @@ function AnimatedBar({ value, label, max = 10 }: { value: number; label: string;
         <span className="text-gray-500">{label}</span>
         <span className="text-black font-mono font-bold">{value}/{max}</span>
       </div>
-      <div className="h-[2px] bg-[#E8E8E8] w-full overflow-hidden">
+      <div className="h-[2px] bg-border w-full overflow-hidden">
         <div
           className="h-full bg-black transition-all duration-1000 ease-out"
           style={{ width: `${width}%` }}
@@ -53,7 +53,7 @@ function AcordeBar({ nombre, porcentaje }: { nombre: string; porcentaje: number 
   return (
     <div ref={ref} className="flex items-center gap-4 mb-4">
       <span className="font-sans text-[12px] tracking-wide text-gray-500 w-28 flex-shrink-0">{nombre}</span>
-      <div className="flex-1 h-[1px] bg-[#E8E8E8] overflow-hidden relative">
+      <div className="flex-1 h-[1px] bg-border overflow-hidden relative">
         <div
           className="absolute top-0 left-0 h-full bg-black transition-all duration-1000 ease-out"
           style={{ width: `${width}%` }}
@@ -94,7 +94,7 @@ export default function FragranciaPage() {
            </p>
            {esTienda && fragancia.precioPYG.bissoux && (
              <div className="mt-8 flex gap-4">
-                <Link href={`/catalogo/${fragancia.slug}`} className="bg-black text-white px-8 py-4 font-sans text-[11px] tracking-[0.2em] uppercase hover:bg-[#1A1A1A] transition-colors rounded-none">
+                <Link href={`/catalogo/${fragancia.slug}`} className="bg-black text-white px-8 py-4 font-sans text-[11px] tracking-[0.2em] uppercase hover:bg-gray-dark transition-colors rounded-none">
                   Comprar en Bissoux
                 </Link>
                 <span className="font-mono text-[24px] font-bold text-black flex items-center">
@@ -114,7 +114,7 @@ export default function FragranciaPage() {
           <div className="space-y-12">
             <div>
               <h2 className="font-serif text-[28px] text-black mb-6">Detalles</h2>
-              <ul className="space-y-4 border-t border-[#E8E8E8] pt-4">
+              <ul className="space-y-4 border-t border-border pt-4">
                 {[
                   { label: 'Marca', val: fragancia.marca.nombre },
                   { label: 'Familia', val: fragancia.familia },
@@ -160,7 +160,7 @@ export default function FragranciaPage() {
                       <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-gray-500 mb-3">{label}</p>
                       <div className="flex flex-wrap justify-center gap-2">
                         {notas.map(n => (
-                          <span key={n.slug} className="font-sans text-[15px] text-black bg-[#F5F5F5] px-4 py-2">
+                          <span key={n.slug} className="font-sans text-[15px] text-black bg-gray-light px-4 py-2">
                             {n.nombre}
                           </span>
                         ))}
@@ -172,7 +172,7 @@ export default function FragranciaPage() {
             </div>
 
             {/* Acordes */}
-            <div className="border-t border-[#E8E8E8] pt-16">
+            <div className="border-t border-border pt-16">
               <h2 className="font-serif text-[32px] text-black mb-8">Acordes Principales</h2>
               <div>
                 {fragancia.acordes.map(a => (
@@ -182,7 +182,7 @@ export default function FragranciaPage() {
             </div>
             
             {/* Métricas */}
-            <div className="border-t border-[#E8E8E8] pt-16">
+            <div className="border-t border-border pt-16">
               <h2 className="font-serif text-[32px] text-black mb-8">Rendimiento</h2>
               <div className="grid sm:grid-cols-3 gap-8">
                 <AnimatedBar value={fragancia.metricas.longevidad} label="Longevidad" />
@@ -196,7 +196,7 @@ export default function FragranciaPage() {
           <div className="space-y-12">
             
             {/* Comunidad */}
-            <div className="bg-[#F5F5F5] p-8 text-center">
+            <div className="bg-gray-light p-8 text-center">
               <div className="text-[48px] font-serif text-black mb-2">{fragancia.metricas.rating}</div>
               <div className="flex justify-center gap-1 mb-4">
                  {Array.from({ length: 5 }).map((_, i) => (
@@ -225,7 +225,7 @@ export default function FragranciaPage() {
               <textarea
                 placeholder="Escribe tu experiencia..."
                 rows={3}
-                className="w-full border border-[#E8E8E8] p-4 font-sans text-[13px] text-black placeholder:text-gray-400 focus:outline-none focus:border-black resize-none mb-4 bg-transparent rounded-none"
+                className="w-full border border-border p-4 font-sans text-[13px] text-black placeholder:text-gray-400 focus:outline-none focus:border-black resize-none mb-4 bg-transparent rounded-none"
               />
               <button className="w-full border border-black py-3 font-sans text-[11px] tracking-[0.2em] uppercase text-black hover:bg-black hover:text-white transition-colors rounded-none">
                 Enviar Reseña
@@ -237,7 +237,7 @@ export default function FragranciaPage() {
 
         {/* Reseñas Lista */}
         {reseñas.length > 0 && (
-          <div className="mt-32 pt-16 border-t border-[#E8E8E8]">
+          <div className="mt-32 pt-16 border-t border-border">
             <h2 className="font-serif text-[32px] text-black mb-12">Comunidad</h2>
             <div className="grid md:grid-cols-2 gap-12">
               {reseñas.map(r => (
@@ -255,7 +255,7 @@ export default function FragranciaPage() {
 
         {/* Similares */}
         {similares.length > 0 && (
-          <div className="mt-32 pt-16 border-t border-[#E8E8E8]">
+          <div className="mt-32 pt-16 border-t border-border">
             <h2 className="font-serif text-[32px] text-black mb-12 text-center">Explorar Similares</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {similares.map(f => <FragranceCard key={f.id} fragancia={f} />)}

@@ -1,60 +1,68 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 export function CustomCursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const [isEnabled, setIsEnabled] = useState(false);
   const [isActive, setIsActive] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
-    const updateCursorPosition = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      
-      // Determine if cursor should be inverted based on background
-      const element = document.elementFromPoint(e.clientX, e.clientY);
-      if (element) {
-        const bg = window.getComputedStyle(element).backgroundColor;
-        // Simple check: if rgb is dark, set dark mode cursor
-        const rgb = bg.match(/\d+/g);
-        if (rgb && rgb.length >= 3) {
-          const brightness = (parseInt(rgb[0]) * 299 + parseInt(rgb[1]) * 587 + parseInt(rgb[2]) * 114) / 1000;
-          setIsDarkMode(brightness < 128);
+    if (typeof window === "undefined") return;
+    const mql = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => setIsEnabled(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!isEnabled) return;
+
+    let rafId = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let lastCheck = 0;
+
+    const onMove = (e: MouseEvent) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        if (cursorRef.current) {
+          cursorRef.current.style.left = `${lastX}px`;
+          cursorRef.current.style.top = `${lastY}px`;
         }
-      }
+
+        const now = performance.now();
+        if (now - lastCheck > 80) {
+          lastCheck = now;
+          const el = document.elementFromPoint(lastX, lastY) as HTMLElement | null;
+          if (el) {
+            const interactive =
+              el.closest("a, button, [role='button'], input, textarea, select") !== null;
+            setIsActive(interactive);
+          }
+        }
+      });
     };
 
-    const updateCursorActive = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      // Check if hovered element is clickable
-      if (
-        window.getComputedStyle(target).cursor === "pointer" ||
-        target.tagName.toLowerCase() === "a" ||
-        target.tagName.toLowerCase() === "button" ||
-        target.closest("a") ||
-        target.closest("button")
-      ) {
-        setIsActive(true);
-      } else {
-        setIsActive(false);
-      }
-    };
-
-    window.addEventListener("mousemove", updateCursorPosition);
-    window.addEventListener("mouseover", updateCursorActive);
-
+    window.addEventListener("mousemove", onMove, { passive: true });
     return () => {
-      window.removeEventListener("mousemove", updateCursorPosition);
-      window.removeEventListener("mouseover", updateCursorActive);
+      window.removeEventListener("mousemove", onMove);
+      if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [pathname]); // Re-evaluate if pathname changes
+  }, [isEnabled]);
+
+  if (!isEnabled) return null;
 
   return (
     <div
-      className={`custom-cursor ${isActive ? "active" : ""} ${isDarkMode ? "dark-mode-cursor" : ""}`}
-      style={{ left: `${position.x}px`, top: `${position.y}px` }}
+      ref={cursorRef}
+      aria-hidden="true"
+      className={`custom-cursor ${isActive ? "active" : ""}`}
     />
   );
 }

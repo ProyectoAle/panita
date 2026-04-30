@@ -1,0 +1,626 @@
+
+> bissoux@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.100.84:3000
+✓ Ready in 812ms
+
+ GET / 200 in 1482ms (next.js: 611ms, application-code: 870ms)
+ GET /enciclopedia 200 in 156ms (next.js: 88ms, application-code: 68ms)
+ GET /catalogo 200 in 145ms (next.js: 73ms, application-code: 72ms)
+ GET /catalogo 200 in 72ms (next.js: 9ms, application-code: 64ms)
+ GET / 200 in 57ms (next.js: 8ms, application-code: 48ms)
+ GET /enciclopedia 200 in 727ms (next.js: 234ms, application-code: 493ms)
+ GET /enciclopedia 200 in 1274ms (next.js: 9ms, application-code: 1265ms)
+ GET /enciclopedia/marcas/bissoux-select 200 in 6.1s (next.js: 5.2s, application-code: 888ms)
+ GET /enciclopedia 200 in 351ms (next.js: 13ms, application-code: 338ms)
+✓ Compiled in 299ms
+ GET / 200 in 408ms (next.js: 264ms, application-code: 143ms)
+ GET /enciclopedia 200 in 416ms (next.js: 156ms, application-code: 261ms)
+ GET /enciclopedia 200 in 76ms (next.js: 10ms, application-code: 67ms)
+✓ Compiled in 107ms
+ GET / 200 in 353ms (next.js: 210ms, application-code: 142ms)
+ GET /enciclopedia 200 in 357ms (next.js: 100ms, application-code: 257ms)
+ GET /enciclopedia 200 in 92ms (next.js: 14ms, application-code: 78ms)
+✓ Compiled in 326ms
+ GET / 200 in 402ms (next.js: 91ms, application-code: 311ms)
+ GET /enciclopedia 200 in 252ms (next.js: 117ms, application-code: 135ms)
+ GET /enciclopedia 200 in 73ms (next.js: 8ms, application-code: 65ms)
+✓ Compiled in 308ms
+✓ Compiled in 113ms
+ GET / 200 in 391ms (next.js: 93ms, application-code: 298ms)
+ GET /enciclopedia 200 in 391ms (next.js: 259ms, application-code: 132ms)
+ GET /enciclopedia 200 in 76ms (next.js: 7ms, application-code: 69ms)
+ GET /enciclopedia 200 in 928ms (next.js: 5ms, application-code: 923ms)
+✓ Compiled in 252ms
+ GET /enciclopedia 200 in 675ms (next.js: 170ms, application-code: 505ms)
+ GET /enciclopedia 200 in 421ms (next.js: 11ms, application-code: 410ms)
+ GET /enciclopedia 200 in 332ms (next.js: 13ms, application-code: 319ms)
+ GET /enciclopedia 200 in 396ms (next.js: 117ms, application-code: 279ms)
+ GET /enciclopedia 200 in 396ms (next.js: 160ms, application-code: 236ms)
+ GET /enciclopedia 200 in 402ms (next.js: 64ms, application-code: 338ms)
+ GET /enciclopedia 200 in 158ms (next.js: 12ms, application-code: 146ms)
+ GET /enciclopedia 200 in 79ms (next.js: 13ms, application-code: 65ms)
+✓ Compiled in 215ms
+ GET /enciclopedia 200 in 210ms (next.js: 97ms, application-code: 113ms)
+✓ Compiled in 128ms
+ GET /enciclopedia 200 in 141ms (next.js: 79ms, application-code: 62ms)
+✓ Compiled in 109ms
+ GET /enciclopedia 200 in 175ms (next.js: 115ms, application-code: 60ms)
+[browser] Updating a style property during rerender (animation) when a conflicting property is set (animationDelay) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values. 
+ GET /enciclopedia 200 in 1164ms (next.js: 4ms, application-code: 1160ms)
+ GET /enciclopedia 200 in 230ms (next.js: 18ms, application-code: 212ms)
+ GET /catalogo 200 in 241ms (next.js: 193ms, application-code: 48ms)
+ GET / 200 in 173ms (next.js: 124ms, application-code: 49ms)
+ GET / 200 in 350ms (next.js: 7ms, application-code: 343ms)
+ GET / 200 in 298ms (next.js: 6ms, application-code: 292ms)
+ GET / 200 in 342ms (next.js: 8ms, application-code: 334ms)
+ GET / 200 in 340ms (next.js: 103ms, application-code: 238ms)
+ GET / 200 in 342ms (next.js: 52ms, application-code: 290ms)
+ GET / 200 in 341ms (next.js: 163ms, application-code: 178ms)
+ GET / 200 in 166ms (next.js: 15ms, application-code: 152ms)
+ GET / 200 in 67ms (next.js: 10ms, application-code: 57ms)
+ GET /enciclopedia 200 in 318ms (next.js: 9ms, application-code: 309ms)
+ GET /enciclopedia 200 in 379ms (next.js: 5ms, application-code: 374ms)
+ GET /enciclopedia 200 in 253ms (next.js: 132ms, application-code: 121ms)
+ GET /enciclopedia 200 in 253ms (next.js: 184ms, application-code: 69ms)
+ GET /enciclopedia 200 in 257ms (next.js: 73ms, application-code: 184ms)
+ GET /enciclopedia 200 in 260ms (next.js: 12ms, application-code: 248ms)
+ GET /enciclopedia 200 in 303ms (next.js: 17ms, application-code: 286ms)
+ GET /enciclopedia 200 in 402ms (next.js: 10ms, application-code: 392ms)
+ GET /enciclopedia 200 in 302ms (next.js: 179ms, application-code: 123ms)
+ GET /enciclopedia 200 in 302ms (next.js: 242ms, application-code: 60ms)
+ GET /enciclopedia 200 in 306ms (next.js: 101ms, application-code: 205ms)
+ GET /enciclopedia 200 in 471ms (next.js: 6ms, application-code: 465ms)
+ GET /enciclopedia 200 in 642ms (next.js: 232ms, application-code: 410ms)
+ GET /enciclopedia/fragancias/lattafa-oud-for-glory 200 in 5.2s (next.js: 4.2s, application-code: 998ms)
+ GET /enciclopedia/fragancias/lattafa-oud-for-glory 200 in 458ms (next.js: 124ms, application-code: 334ms)
+ GET /enciclopedia/fragancias/flowerbomb-viktor-rolf-edp 200 in 418ms (next.js: 6ms, application-code: 412ms)
+ GET /enciclopedia/fragancias/lattafa-oud-for-glory 200 in 364ms (next.js: 12ms, application-code: 351ms)
+ GET /enciclopedia/fragancias/flowerbomb-viktor-rolf-edp 200 in 386ms (next.js: 16ms, application-code: 369ms)
+ GET /enciclopedia/fragancias/flowerbomb-viktor-rolf-edp 200 in 121ms (next.js: 36ms, application-code: 85ms)
+ GET /enciclopedia/fragancias/creed-aventus-edp 200 in 57ms (next.js: 20ms, application-code: 37ms)
+ GET /enciclopedia 200 in 21ms (next.js: 6ms, application-code: 15ms)
+ GET /enciclopedia 200 in 43ms (next.js: 4ms, application-code: 39ms)
+ GET /enciclopedia 200 in 22ms (next.js: 5ms, application-code: 16ms)
+ GET /enciclopedia 200 in 40ms (next.js: 4ms, application-code: 36ms)
+ GET /enciclopedia 200 in 21ms (next.js: 5ms, application-code: 16ms)
+ GET /enciclopedia 200 in 34ms (next.js: 4ms, application-code: 30ms)
+✓ Compiled in 2.3s
+ GET /enciclopedia 200 in 989ms (next.js: 108ms, application-code: 881ms)
+ GET /enciclopedia 200 in 783ms (next.js: 156ms, application-code: 627ms)
+ GET /enciclopedia 200 in 523ms (next.js: 176ms, application-code: 347ms)
+ GET /enciclopedia 200 in 581ms (next.js: 48ms, application-code: 533ms)
+ GET /enciclopedia 200 in 585ms (next.js: 237ms, application-code: 348ms)
+ GET /enciclopedia 200 in 586ms (next.js: 287ms, application-code: 299ms)
+ GET /enciclopedia 200 in 343ms (next.js: 8ms, application-code: 335ms)
+ GET /enciclopedia 200 in 307ms (next.js: 5ms, application-code: 303ms)
+ GET /enciclopedia 200 in 120ms (next.js: 9ms, application-code: 111ms)
+✓ Compiled in 1728ms
+ GET /enciclopedia 200 in 1095ms (next.js: 580ms, application-code: 515ms)
+ GET /enciclopedia 200 in 128ms (next.js: 8ms, application-code: 120ms)
+ GET /enciclopedia 200 in 69ms (next.js: 8ms, application-code: 61ms)
+ GET /enciclopedia 200 in 722ms (next.js: 19ms, application-code: 703ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 184ms (next.js: 110ms, application-code: 74ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 75ms (next.js: 28ms, application-code: 47ms)
+✓ Compiled in 747ms
+✓ Compiled in 4.6s
+ GET /enciclopedia/marcas/al-haramain 200 in 907ms (next.js: 216ms, application-code: 691ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 601ms (next.js: 133ms, application-code: 468ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 220ms (next.js: 9ms, application-code: 210ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 218ms (next.js: 76ms, application-code: 143ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 218ms (next.js: 138ms, application-code: 79ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 866ms (next.js: 53ms, application-code: 813ms)
+✓ Compiled in 2.1s
+ GET /enciclopedia/marcas/al-haramain 200 in 569ms (next.js: 103ms, application-code: 466ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 982ms (next.js: 167ms, application-code: 814ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 649ms (next.js: 26ms, application-code: 623ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 649ms (next.js: 163ms, application-code: 487ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 650ms (next.js: 221ms, application-code: 429ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 649ms (next.js: 377ms, application-code: 271ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 586ms (next.js: 17ms, application-code: 570ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 576ms (next.js: 17ms, application-code: 559ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 461ms (next.js: 104ms, application-code: 358ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 466ms (next.js: 35ms, application-code: 431ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 462ms (next.js: 173ms, application-code: 289ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 466ms (next.js: 236ms, application-code: 229ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 373ms (next.js: 10ms, application-code: 363ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 259ms (next.js: 13ms, application-code: 245ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 107ms (next.js: 23ms, application-code: 84ms)
+✓ Compiled in 333ms
+ GET /enciclopedia/marcas/al-haramain 200 in 256ms (next.js: 196ms, application-code: 60ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 167ms (next.js: 99ms, application-code: 68ms)
+✓ Compiled in 292ms
+ GET /enciclopedia/marcas/al-haramain 200 in 197ms (next.js: 87ms, application-code: 110ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 244ms (next.js: 170ms, application-code: 74ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 342ms (next.js: 135ms, application-code: 207ms)
+✓ Compiled in 598ms
+ GET /enciclopedia/marcas/al-haramain 200 in 579ms (next.js: 40ms, application-code: 539ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 584ms (next.js: 109ms, application-code: 475ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 360ms (next.js: 268ms, application-code: 92ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 368ms (next.js: 38ms, application-code: 330ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 365ms (next.js: 197ms, application-code: 168ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 372ms (next.js: 119ms, application-code: 254ms)
+✓ Compiled in 371ms
+ GET /enciclopedia/marcas/al-haramain 200 in 385ms (next.js: 91ms, application-code: 294ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 302ms (next.js: 25ms, application-code: 277ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 221ms (next.js: 8ms, application-code: 213ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 220ms (next.js: 94ms, application-code: 126ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 220ms (next.js: 136ms, application-code: 85ms)
+ GET /enciclopedia/marcas/al-haramain 200 in 223ms (next.js: 48ms, application-code: 175ms)
+ GET / 200 in 1080ms (next.js: 96ms, application-code: 984ms)
+ GET /enciclopedia 200 in 364ms (next.js: 82ms, application-code: 282ms)
+ GET /enciclopedia?vista=marcas 200 in 92ms (next.js: 3ms, application-code: 90ms)
+ GET /enciclopedia/marcas/dior 200 in 138ms (next.js: 12ms, application-code: 126ms)
+ GET / 200 in 133ms (next.js: 6ms, application-code: 127ms)
+ GET /enciclopedia 200 in 61ms (next.js: 6ms, application-code: 55ms)
+ GET /enciclopedia?vista=marcas 200 in 40ms (next.js: 9ms, application-code: 31ms)
+ GET /enciclopedia/marcas/versace 200 in 48ms (next.js: 18ms, application-code: 30ms)
+ GET /enciclopedia 200 in 81ms (next.js: 6ms, application-code: 75ms)
+ GET /enciclopedia 200 in 227ms (next.js: 24ms, application-code: 203ms)
+✓ Compiled in 1215ms
+✓ Compiled in 162ms
+ GET / 200 in 2.3s (next.js: 755ms, application-code: 1584ms)
+ GET /enciclopedia/fragancias/bleu-de-chanel-edp 200 in 4.0s (next.js: 1199ms, application-code: 2.8s)
+ GET /enciclopedia 200 in 87ms (next.js: 33ms, application-code: 53ms)
+ GET /enciclopedia?vista=marcas 200 in 755ms (next.js: 143ms, application-code: 612ms)
+✓ Compiled in 656ms
+ GET /enciclopedia?vista=marcas 200 in 930ms (next.js: 117ms, application-code: 812ms)
+ GET /enciclopedia?vista=marcas 200 in 721ms (next.js: 13ms, application-code: 708ms)
+ GET /enciclopedia?vista=marcas 200 in 692ms (next.js: 58ms, application-code: 635ms)
+ GET /enciclopedia?vista=marcas 200 in 687ms (next.js: 234ms, application-code: 453ms)
+ GET /enciclopedia?vista=marcas 200 in 692ms (next.js: 314ms, application-code: 379ms)
+ GET /enciclopedia?vista=marcas 200 in 333ms (next.js: 14ms, application-code: 318ms)
+ GET /enciclopedia?vista=marcas 200 in 216ms (next.js: 15ms, application-code: 200ms)
+✓ Compiled in 215ms
+ GET /enciclopedia?vista=marcas 200 in 210ms (next.js: 109ms, application-code: 100ms)
+✓ Compiled in 108ms
+ GET /enciclopedia?vista=marcas 200 in 473ms (next.js: 235ms, application-code: 238ms)
+ GET /enciclopedia?vista=marcas 200 in 136ms (next.js: 25ms, application-code: 111ms)
+✓ Compiled in 318ms
+ GET / 200 in 269ms (next.js: 104ms, application-code: 165ms)
+ GET / 200 in 1124ms (next.js: 4ms, application-code: 1120ms)
+✓ Compiled in 578ms
+ GET / 200 in 1108ms (next.js: 246ms, application-code: 862ms)
+ GET / 200 in 553ms (next.js: 33ms, application-code: 520ms)
+✓ Compiled in 619ms
+ GET / 200 in 593ms (next.js: 142ms, application-code: 451ms)
+ GET / 200 in 230ms (next.js: 20ms, application-code: 209ms)
+ GET / 200 in 2.5s (next.js: 4ms, application-code: 2.5s)
+[browser] Unable to access iframe: SecurityError: Failed to read a named property 'document' from 'Window': Blocked a frame with origin "http://localhost:3000" from accessing a cross-origin frame.
+    at buildDomTree (file://:290:30)
+    at buildDomTree (file://:290:30)
+    at buildDomTree (file://:290:30)
+    at buildDomTree (file://:290:30)
+    at eval (file://:290:30)
+    at UtilityScript.evaluate (<anonymous>:297:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44) (file://:290:30)
+ GET / 200 in 752ms (next.js: 11ms, application-code: 742ms)
+ GET /finder 200 in 162ms (next.js: 109ms, application-code: 53ms)
+✓ Compiled in 1177ms
+ GET / 200 in 2.6s (next.js: 663ms, application-code: 1976ms)
+ GET / 200 in 1664ms (next.js: 19ms, application-code: 1645ms)
+ GET / 200 in 1761ms (next.js: 18ms, application-code: 1743ms)
+ GET / 200 in 1763ms (next.js: 186ms, application-code: 1577ms)
+ GET / 200 in 1765ms (next.js: 453ms, application-code: 1312ms)
+ GET / 200 in 1761ms (next.js: 45ms, application-code: 1716ms)
+ GET / 200 in 1507ms (next.js: 49ms, application-code: 1458ms)
+ GET / 200 in 1195ms (next.js: 29ms, application-code: 1166ms)
+ GET / 200 in 1022ms (next.js: 17ms, application-code: 1004ms)
+ GET / 200 in 1020ms (next.js: 354ms, application-code: 665ms)
+ GET / 200 in 1036ms (next.js: 219ms, application-code: 817ms)
+ GET / 200 in 420ms (next.js: 21ms, application-code: 399ms)
+ GET / 200 in 4.7s (next.js: 7ms, application-code: 4.7s)
+ GET / 200 in 5.1s (next.js: 3.0s, application-code: 2.1s)
+ GET / 200 in 1809ms (next.js: 211ms, application-code: 1599ms)
+ GET / 200 in 1805ms (next.js: 398ms, application-code: 1407ms)
+ GET / 200 in 1802ms (next.js: 551ms, application-code: 1251ms)
+ GET / 200 in 1817ms (next.js: 34ms, application-code: 1783ms)
+ GET / 200 in 1806ms (next.js: 757ms, application-code: 1050ms)
+ GET / 200 in 1656ms (next.js: 28ms, application-code: 1628ms)
+ GET / 200 in 1511ms (next.js: 20ms, application-code: 1491ms)
+ GET / 200 in 1211ms (next.js: 749ms, application-code: 463ms)
+ GET / 200 in 1225ms (next.js: 23ms, application-code: 1202ms)
+ GET / 200 in 1225ms (next.js: 395ms, application-code: 829ms)
+ GET / 200 in 1230ms (next.js: 184ms, application-code: 1046ms)
+ GET / 200 in 2.7s (next.js: 318ms, application-code: 2.4s)
+ GET /catalogo 200 in 358ms (next.js: 293ms, application-code: 66ms)
+○ Compiling /catalogo/[slug] ...
+ GET /catalogo/good-girl-carolina-herrera-edp 200 in 3.9s (next.js: 3.9s, application-code: 27ms)
+ GET /enciclopedia 200 in 78ms (next.js: 33ms, application-code: 45ms)
+ GET /finder 200 in 62ms (next.js: 32ms, application-code: 30ms)
+ GET / 200 in 68ms (next.js: 4ms, application-code: 64ms)
+✓ Compiled in 453ms
+ GET / 200 in 921ms (next.js: 322ms, application-code: 599ms)
+ GET / 200 in 292ms (next.js: 28ms, application-code: 264ms)
+ GET / 200 in 906ms (next.js: 4ms, application-code: 903ms)
+✓ Compiled in 247ms
+ GET / 200 in 309ms (next.js: 140ms, application-code: 169ms)
+✓ Compiled in 71ms
+ GET / 200 in 267ms (next.js: 124ms, application-code: 143ms)
+ GET / 200 in 672ms (next.js: 7ms, application-code: 664ms)
+ GET /enciclopedia/fragancias/sauvage-dior-edp 200 in 158ms (next.js: 102ms, application-code: 57ms)
+✓ Compiled in 633ms
+ GET / 200 in 387ms (next.js: 194ms, application-code: 193ms)
+✓ Compiled in 255ms
+ GET / 200 in 339ms (next.js: 136ms, application-code: 203ms)
+✓ Compiled in 283ms
+ GET / 200 in 1046ms (next.js: 129ms, application-code: 917ms)
+ GET / 200 in 771ms (next.js: 6ms, application-code: 765ms)
+ GET / 200 in 794ms (next.js: 258ms, application-code: 535ms)
+ GET / 200 in 913ms (next.js: 9ms, application-code: 903ms)
+ GET / 200 in 910ms (next.js: 379ms, application-code: 530ms)
+ GET / 200 in 915ms (next.js: 119ms, application-code: 796ms)
+ GET / 200 in 263ms (next.js: 8ms, application-code: 254ms)
+ GET / 200 in 262ms (next.js: 122ms, application-code: 139ms)
+ GET /enciclopedia 200 in 156ms (next.js: 80ms, application-code: 76ms)
+✓ Compiled in 140ms
+ GET /enciclopedia 200 in 180ms (next.js: 99ms, application-code: 81ms)
+ GET /enciclopedia 200 in 412ms (next.js: 4ms, application-code: 408ms)
+ GET /enciclopedia 200 in 129ms (next.js: 5ms, application-code: 124ms)
+ GET /catalogo 200 in 137ms (next.js: 72ms, application-code: 65ms)
+✓ Compiled in 54ms
+ GET /catalogo 200 in 208ms (next.js: 120ms, application-code: 87ms)
+✓ Compiled in 49ms
+ GET /catalogo 200 in 187ms (next.js: 109ms, application-code: 78ms)
+✓ Compiled in 103ms
+ GET /catalogo 200 in 193ms (next.js: 110ms, application-code: 83ms)
+ GET /enciclopedia 200 in 53ms (next.js: 17ms, application-code: 36ms)
+✓ Compiled in 67ms
+ GET /enciclopedia 200 in 222ms (next.js: 137ms, application-code: 85ms)
+ GET /enciclopedia?vista=marcas 200 in 20ms (next.js: 4ms, application-code: 16ms)
+ GET /catalogo 200 in 32ms (next.js: 17ms, application-code: 14ms)
+✓ Compiled in 63ms
+ GET /catalogo 200 in 234ms (next.js: 160ms, application-code: 74ms)
+✓ Compiled in 51ms
+ GET /catalogo 200 in 221ms (next.js: 148ms, application-code: 72ms)
+✓ Compiled in 125ms
+ GET /catalogo 200 in 236ms (next.js: 150ms, application-code: 86ms)
+✓ Compiled in 270ms
+ GET /catalogo 200 in 380ms (next.js: 5ms, application-code: 376ms)
+ GET /catalogo 200 in 16ms (next.js: 7ms, application-code: 9ms)
+ GET /catalogo 200 in 16ms (next.js: 2ms, application-code: 14ms)
+ GET /catalogo 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /catalogo 200 in 52ms (next.js: 9ms, application-code: 44ms)
+ GET /enciclopedia 200 in 179ms (next.js: 110ms, application-code: 68ms)
+ GET /enciclopedia?vista=marcas 200 in 25ms (next.js: 4ms, application-code: 20ms)
+✓ Compiled in 310ms
+ GET /enciclopedia?vista=marcas 200 in 213ms (next.js: 119ms, application-code: 94ms)
+ GET /enciclopedia?vista=marcas 200 in 388ms (next.js: 3ms, application-code: 385ms)
+ GET /catalogo 200 in 116ms (next.js: 62ms, application-code: 54ms)
+ GET /enciclopedia 200 in 20ms (next.js: 4ms, application-code: 16ms)
+ GET /asistente 200 in 145ms (next.js: 97ms, application-code: 49ms)
+ GET /finder 200 in 120ms (next.js: 64ms, application-code: 55ms)
+ GET /guia 200 in 107ms (next.js: 41ms, application-code: 66ms)
+✓ Compiled in 241ms
+✓ Compiled in 186ms
+✓ Compiled in 153ms
+✓ Compiled in 144ms
+ GET /guia 200 in 224ms (next.js: 103ms, application-code: 121ms)
+✓ Compiled in 119ms
+ GET /guia 200 in 711ms (next.js: 145ms, application-code: 566ms)
+ GET /guia 200 in 545ms (next.js: 8ms, application-code: 537ms)
+ GET /guia 200 in 452ms (next.js: 87ms, application-code: 365ms)
+ GET /guia 200 in 451ms (next.js: 248ms, application-code: 202ms)
+ GET /guia 200 in 456ms (next.js: 9ms, application-code: 447ms)
+ GET /guia 200 in 455ms (next.js: 169ms, application-code: 286ms)
+ GET /guia 200 in 94ms (next.js: 6ms, application-code: 88ms)
+✓ Compiled in 61ms
+ GET /guia 200 in 650ms (next.js: 85ms, application-code: 565ms)
+ GET /guia 200 in 571ms (next.js: 6ms, application-code: 564ms)
+ GET /guia 200 in 486ms (next.js: 166ms, application-code: 320ms)
+ GET /guia 200 in 490ms (next.js: 9ms, application-code: 481ms)
+ GET /guia 200 in 490ms (next.js: 83ms, application-code: 407ms)
+ GET /guia 200 in 489ms (next.js: 245ms, application-code: 244ms)
+ GET /guia 200 in 117ms (next.js: 10ms, application-code: 107ms)
+✓ Compiled in 86ms
+ GET /guia 200 in 703ms (next.js: 87ms, application-code: 616ms)
+ GET /guia 200 in 514ms (next.js: 9ms, application-code: 505ms)
+ GET /guia 200 in 420ms (next.js: 9ms, application-code: 411ms)
+ GET /guia 200 in 420ms (next.js: 66ms, application-code: 354ms)
+ GET /guia 200 in 419ms (next.js: 134ms, application-code: 286ms)
+ GET /guia 200 in 206ms (next.js: 7ms, application-code: 199ms)
+ GET /guia 200 in 102ms (next.js: 11ms, application-code: 92ms)
+✓ Compiled in 122ms
+ GET /guia 200 in 613ms (next.js: 89ms, application-code: 524ms)
+ GET /guia 200 in 523ms (next.js: 6ms, application-code: 517ms)
+ GET /guia 200 in 438ms (next.js: 23ms, application-code: 416ms)
+ GET /guia 200 in 438ms (next.js: 98ms, application-code: 341ms)
+ GET /guia 200 in 438ms (next.js: 171ms, application-code: 268ms)
+ GET /guia 200 in 190ms (next.js: 5ms, application-code: 186ms)
+ GET /guia 200 in 101ms (next.js: 6ms, application-code: 95ms)
+✓ Compiled in 42ms
+ GET /guia 200 in 380ms (next.js: 87ms, application-code: 293ms)
+ GET /guia 200 in 209ms (next.js: 5ms, application-code: 204ms)
+ GET /guia 200 in 109ms (next.js: 6ms, application-code: 103ms)
+✓ Compiled in 743ms
+ GET /guia 200 in 347ms (next.js: 84ms, application-code: 263ms)
+ GET /guia 200 in 186ms (next.js: 6ms, application-code: 180ms)
+ GET /guia 200 in 101ms (next.js: 5ms, application-code: 96ms)
+✓ Compiled in 72ms
+✓ Compiled in 92ms
+ GET /guia 200 in 700ms (next.js: 120ms, application-code: 580ms)
+ GET /guia 200 in 479ms (next.js: 7ms, application-code: 472ms)
+ GET /guia 200 in 651ms (next.js: 11ms, application-code: 640ms)
+ GET /guia 200 in 652ms (next.js: 100ms, application-code: 552ms)
+ GET /guia 200 in 654ms (next.js: 177ms, application-code: 477ms)
+ GET /guia 200 in 398ms (next.js: 7ms, application-code: 391ms)
+ GET /guia 200 in 466ms (next.js: 7ms, application-code: 459ms)
+ GET /guia 200 in 371ms (next.js: 8ms, application-code: 364ms)
+ GET /guia 200 in 183ms (next.js: 7ms, application-code: 176ms)
+ GET /guia 200 in 183ms (next.js: 80ms, application-code: 103ms)
+✓ Compiled in 37ms
+ GET /guia 200 in 302ms (next.js: 91ms, application-code: 211ms)
+ GET /guia 200 in 112ms (next.js: 6ms, application-code: 106ms)
+✓ Compiled in 833ms
+ GET /guia 200 in 297ms (next.js: 87ms, application-code: 210ms)
+ GET /guia 200 in 112ms (next.js: 8ms, application-code: 104ms)
+✓ Compiled in 86ms
+ GET /guia 200 in 265ms (next.js: 82ms, application-code: 184ms)
+ GET /guia 200 in 99ms (next.js: 7ms, application-code: 92ms)
+✓ Compiled in 106ms
+ GET /guia 200 in 277ms (next.js: 81ms, application-code: 196ms)
+ GET /guia 200 in 105ms (next.js: 5ms, application-code: 100ms)
+✓ Compiled in 167ms
+ GET /catalogo 200 in 108ms (next.js: 46ms, application-code: 62ms)
+ GET / 200 in 254ms (next.js: 93ms, application-code: 161ms)
+✓ Compiled in 306ms
+ GET / 200 in 1180ms (next.js: 307ms, application-code: 873ms)
+ GET / 200 in 762ms (next.js: 7ms, application-code: 755ms)
+ GET / 200 in 560ms (next.js: 141ms, application-code: 419ms)
+ GET / 200 in 563ms (next.js: 8ms, application-code: 555ms)
+ GET / 200 in 561ms (next.js: 279ms, application-code: 282ms)
+ GET / 200 in 561ms (next.js: 392ms, application-code: 170ms)
+✓ Compiled in 99ms
+ GET / 200 in 907ms (next.js: 131ms, application-code: 776ms)
+ GET / 200 in 650ms (next.js: 5ms, application-code: 644ms)
+ GET / 200 in 522ms (next.js: 11ms, application-code: 511ms)
+ GET / 200 in 522ms (next.js: 124ms, application-code: 398ms)
+ GET / 200 in 521ms (next.js: 243ms, application-code: 278ms)
+ GET / 200 in 520ms (next.js: 363ms, application-code: 157ms)
+ GET /asistente 200 in 91ms (next.js: 33ms, application-code: 57ms)
+ GET /guia 200 in 35ms (next.js: 11ms, application-code: 25ms)
+ GET /guia/glosario 200 in 2.2s (next.js: 2.2s, application-code: 51ms)
+ GET /enciclopedia 200 in 122ms (next.js: 64ms, application-code: 58ms)
+ GET /enciclopedia?categoria=Dupe 200 in 18ms (next.js: 5ms, application-code: 14ms)
+ GET /enciclopedia?categoria=%C3%81rabe 200 in 18ms (next.js: 4ms, application-code: 15ms)
+ GET /enciclopedia?categoria=Nicho 200 in 18ms (next.js: 4ms, application-code: 14ms)
+ GET /enciclopedia?categoria=Dise%C3%B1ador 200 in 17ms (next.js: 4ms, application-code: 13ms)
+ GET /enciclopedia 200 in 19ms (next.js: 3ms, application-code: 16ms)
+ GET /catalogo 200 in 62ms (next.js: 20ms, application-code: 42ms)
+ GET /catalogo 200 in 17ms (next.js: 2ms, application-code: 15ms)
+ GET / 200 in 82ms (next.js: 5ms, application-code: 77ms)
+✓ Compiled in 77ms
+ GET / 200 in 977ms (next.js: 131ms, application-code: 846ms)
+ GET / 200 in 778ms (next.js: 6ms, application-code: 773ms)
+ GET / 200 in 765ms (next.js: 120ms, application-code: 645ms)
+ GET / 200 in 768ms (next.js: 9ms, application-code: 759ms)
+ GET / 200 in 767ms (next.js: 245ms, application-code: 521ms)
+ GET / 200 in 767ms (next.js: 362ms, application-code: 406ms)
+ GET / 200 in 225ms (next.js: 92ms, application-code: 133ms)
+✓ Compiled in 52ms
+ GET / 200 in 407ms (next.js: 129ms, application-code: 278ms)
+ GET / 200 in 132ms (next.js: 6ms, application-code: 126ms)
+✓ Compiled in 49ms
+ GET / 200 in 406ms (next.js: 128ms, application-code: 278ms)
+ GET / 200 in 136ms (next.js: 6ms, application-code: 130ms)
+ GET / 200 in 652ms (next.js: 210ms, application-code: 443ms)
+ GET / 200 in 318ms (next.js: 7ms, application-code: 312ms)
+ GET / 200 in 127ms (next.js: 5ms, application-code: 122ms)
+✓ Compiled in 50ms
+ GET / 200 in 371ms (next.js: 124ms, application-code: 247ms)
+ GET / 200 in 116ms (next.js: 5ms, application-code: 111ms)
+ GET /enciclopedia?categoria=arabe 200 in 27ms (next.js: 12ms, application-code: 14ms)
+ GET / 200 in 294ms (next.js: 90ms, application-code: 204ms)
+ GET / 200 in 97ms (next.js: 6ms, application-code: 91ms)
+✓ Compiled in 93ms
+✓ Compiled in 45ms
+ GET / 200 in 475ms (next.js: 120ms, application-code: 355ms)
+ GET / 200 in 237ms (next.js: 7ms, application-code: 230ms)
+✓ Compiled in 159ms
+ GET / 200 in 838ms (next.js: 243ms, application-code: 595ms)
+ GET / 200 in 457ms (next.js: 95ms, application-code: 361ms)
+ GET / 200 in 295ms (next.js: 92ms, application-code: 202ms)
+ GET / 200 in 297ms (next.js: 6ms, application-code: 291ms)
+ GET / 200 in 296ms (next.js: 171ms, application-code: 124ms)
+✓ Compiled in 170ms
+✓ Compiled in 415ms
+✓ Compiled in 176ms
+⨯ ReferenceError: FragranceCarousel is not defined
+    at Home (app\page.tsx:41:8)
+  39 |       <CategoryPanels />
+  40 |
+> 41 |       <FragranceCarousel fragancias={DEMO_FRAGANCIAS.slice(0, 12)} title="Últimos Ingresos...
+     |        ^
+  42 |
+  43 |       {/* HERO 4 — DISPONIBLES PY */}
+  44 |       <CinematicHero {
+  digest: '3154067511'
+}
+⨯ ReferenceError: FragranceCarousel is not defined
+    at Home (app\page.tsx:41:8)
+  39 |       <CategoryPanels />
+  40 |
+> 41 |       <FragranceCarousel fragancias={DEMO_FRAGANCIAS.slice(0, 12)} title="Últimos Ingresos...
+     |        ^
+  42 |
+  43 |       {/* HERO 4 — DISPONIBLES PY */}
+  44 |       <CinematicHero {
+  digest: '3154067511'
+}
+⨯ ReferenceError: FragranceCarousel is not defined
+    at Home (app\page.tsx:41:8)
+  39 |       <CategoryPanels />
+  40 |
+> 41 |       <FragranceCarousel fragancias={DEMO_FRAGANCIAS.slice(0, 12)} title="Últimos Ingresos...
+     |        ^
+  42 |
+  43 |       {/* HERO 4 — DISPONIBLES PY */}
+  44 |       <CinematicHero {
+  digest: '3154067511'
+}
+⨯ ReferenceError: FragranceCarousel is not defined
+    at Home (app\page.tsx:41:8)
+  39 |       <CategoryPanels />
+  40 |
+> 41 |       <FragranceCarousel fragancias={DEMO_FRAGANCIAS.slice(0, 12)} title="Últimos Ingresos...
+     |        ^
+  42 |
+  43 |       {/* HERO 4 — DISPONIBLES PY */}
+  44 |       <CinematicHero {
+  digest: '3154067511'
+}
+⨯ ReferenceError: FragranceCarousel is not defined
+    at Home (app\page.tsx:41:8)
+  39 |       <CategoryPanels />
+  40 |
+> 41 |       <FragranceCarousel fragancias={DEMO_FRAGANCIAS.slice(0, 12)} title="Últimos Ingresos...
+     |        ^
+  42 |
+  43 |       {/* HERO 4 — DISPONIBLES PY */}
+  44 |       <CinematicHero {
+  digest: '3154067511'
+}
+⨯ ReferenceError: FragranceCarousel is not defined
+    at Home (app\page.tsx:41:8)
+  39 |       <CategoryPanels />
+  40 |
+> 41 |       <FragranceCarousel fragancias={DEMO_FRAGANCIAS.slice(0, 12)} title="Últimos Ingresos...
+     |        ^
+  42 |
+  43 |       {/* HERO 4 — DISPONIBLES PY */}
+  44 |       <CinematicHero {
+  digest: '3154067511'
+}
+ GET / 200 in 794ms (next.js: 130ms, application-code: 664ms)
+ GET / 200 in 496ms (next.js: 4ms, application-code: 492ms)
+ GET / 200 in 408ms (next.js: 10ms, application-code: 399ms)
+ GET / 200 in 408ms (next.js: 165ms, application-code: 243ms)
+ GET / 200 in 409ms (next.js: 236ms, application-code: 173ms)
+ GET / 200 in 414ms (next.js: 307ms, application-code: 107ms)
+✓ Compiled in 349ms
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET / 200 in 1746ms (next.js: 126ms, application-code: 1620ms)
+✓ Compiled in 127ms
+ GET / 200 in 380ms (next.js: 128ms, application-code: 253ms)
+ GET / 200 in 132ms (next.js: 5ms, application-code: 127ms)
+✓ Compiled in 156ms
+ GET / 200 in 875ms (next.js: 139ms, application-code: 736ms)
+ GET / 200 in 631ms (next.js: 4ms, application-code: 627ms)
+ GET / 200 in 402ms (next.js: 10ms, application-code: 393ms)
+ GET / 200 in 402ms (next.js: 112ms, application-code: 290ms)
+ GET / 200 in 401ms (next.js: 197ms, application-code: 205ms)
+ GET / 200 in 401ms (next.js: 283ms, application-code: 118ms)
+✓ Compiled in 217ms
+ GET / 200 in 1085ms (next.js: 115ms, application-code: 970ms)
+ GET / 200 in 869ms (next.js: 39ms, application-code: 830ms)
+ GET / 200 in 282ms (next.js: 9ms, application-code: 272ms)
+ GET / 200 in 279ms (next.js: 119ms, application-code: 160ms)
+ GET / 200 in 281ms (next.js: 64ms, application-code: 218ms)
+ GET / 200 in 280ms (next.js: 184ms, application-code: 96ms)
+✓ Compiled in 282ms
+ GET / 200 in 285ms (next.js: 94ms, application-code: 191ms)
+ GET / 200 in 109ms (next.js: 4ms, application-code: 105ms)
+ GET / 200 in 1189ms (next.js: 3ms, application-code: 1185ms)
+✓ Compiled in 2.3s
+ GET / 200 in 511ms (next.js: 136ms, application-code: 375ms)
+ GET / 200 in 229ms (next.js: 15ms, application-code: 214ms)
+ GET / 200 in 941ms (next.js: 6ms, application-code: 936ms)
+✓ Compiled in 537ms
+ GET / 200 in 743ms (next.js: 96ms, application-code: 647ms)
+ GET / 200 in 547ms (next.js: 5ms, application-code: 542ms)
+ GET / 200 in 474ms (next.js: 7ms, application-code: 467ms)
+ GET / 200 in 474ms (next.js: 204ms, application-code: 270ms)
+ GET / 200 in 472ms (next.js: 368ms, application-code: 104ms)
+ GET / 200 in 474ms (next.js: 277ms, application-code: 197ms)
+✓ Compiled in 288ms
+✓ Finished filesystem cache database compaction in 10.2s
+✓ Compiled in 232ms
+ GET / 200 in 214ms (next.js: 111ms, application-code: 103ms)
+ GET /enciclopedia?categoria=arabe 200 in 97ms (next.js: 37ms, application-code: 60ms)
+ GET /enciclopedia 200 in 22ms (next.js: 3ms, application-code: 19ms)
+ GET /asistente 200 in 65ms (next.js: 28ms, application-code: 37ms)
+ GET /guia 200 in 134ms (next.js: 45ms, application-code: 90ms)
+ GET /catalogo 200 in 65ms (next.js: 26ms, application-code: 38ms)
+ GET /enciclopedia 200 in 33ms (next.js: 4ms, application-code: 29ms)
+ GET /catalogo 200 in 34ms (next.js: 4ms, application-code: 30ms)
+ GET / 200 in 83ms (next.js: 5ms, application-code: 78ms)
+ GET /enciclopedia 200 in 41ms (next.js: 6ms, application-code: 35ms)
+ GET /enciclopedia?vista=marcas 200 in 30ms (next.js: 5ms, application-code: 25ms)
+ GET /enciclopedia 200 in 19ms (next.js: 5ms, application-code: 14ms)
+ GET /enciclopedia 200 in 42ms (next.js: 5ms, application-code: 37ms)
+✓ Compiled in 379ms
+ GET /enciclopedia 200 in 530ms (next.js: 6ms, application-code: 524ms)
+✓ Compiled in 310ms
+✓ Compiled in 364ms
+ GET /enciclopedia 200 in 227ms (next.js: 144ms, application-code: 83ms)
+ GET /enciclopedia?vista=marcas 200 in 47ms (next.js: 8ms, application-code: 40ms)
+ GET /enciclopedia 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET /enciclopedia 200 in 37ms (next.js: 4ms, application-code: 33ms)
+ GET / 200 in 201ms (next.js: 92ms, application-code: 109ms)
+✓ Compiled in 110ms
+ GET / 200 in 182ms (next.js: 94ms, application-code: 88ms)
+ GET /catalogo 200 in 130ms (next.js: 78ms, application-code: 52ms)
+ GET /enciclopedia 200 in 127ms (next.js: 73ms, application-code: 54ms)
+✓ Compiled in 181ms
+ GET /enciclopedia 200 in 220ms (next.js: 129ms, application-code: 91ms)
+ GET /enciclopedia 200 in 1193ms (next.js: 4ms, application-code: 1189ms)
+ GET / 200 in 97ms (next.js: 19ms, application-code: 79ms)
+ GET /asistente 200 in 171ms (next.js: 101ms, application-code: 70ms)
+ GET / 200 in 88ms (next.js: 6ms, application-code: 82ms)
+ GET / 200 in 117ms (next.js: 22ms, application-code: 95ms)
+ GET /catalogo 200 in 105ms (next.js: 42ms, application-code: 63ms)
+ GET /enciclopedia 200 in 42ms (next.js: 6ms, application-code: 36ms)
+ GET /enciclopedia?categoria=Dupe 200 in 24ms (next.js: 3ms, application-code: 21ms)
+ GET /enciclopedia?categoria=%C3%81rabe 200 in 30ms (next.js: 3ms, application-code: 27ms)
+ GET /enciclopedia?categoria=Nicho 200 in 31ms (next.js: 5ms, application-code: 26ms)
+ GET /enciclopedia?categoria=Dise%C3%B1ador 200 in 33ms (next.js: 6ms, application-code: 27ms)
+ GET /enciclopedia 200 in 9ms (next.js: 3ms, application-code: 6ms)
+ GET /enciclopedia 200 in 35ms (next.js: 3ms, application-code: 32ms)
+ GET /enciclopedia?genero=Masculino 200 in 36ms (next.js: 5ms, application-code: 31ms)
+ GET /enciclopedia?genero=Femenino 200 in 36ms (next.js: 6ms, application-code: 29ms)
+ GET /enciclopedia 200 in 29ms (next.js: 7ms, application-code: 22ms)
+ GET /enciclopedia 200 in 39ms (next.js: 3ms, application-code: 36ms)
+ GET /enciclopedia?vista=marcas 200 in 32ms (next.js: 4ms, application-code: 28ms)
+ GET /catalogo 200 in 29ms (next.js: 6ms, application-code: 23ms)
+ GET /finder 200 in 187ms (next.js: 118ms, application-code: 69ms)
+ GET /catalogo 200 in 31ms (next.js: 7ms, application-code: 24ms)
+ GET / 200 in 82ms (next.js: 4ms, application-code: 78ms)
+ GET /enciclopedia/fragancias/bleu-de-chanel-edp 200 in 304ms (next.js: 219ms, application-code: 85ms)
+ GET / 200 in 159ms (next.js: 30ms, application-code: 128ms)
+ GET /catalogo 200 in 30ms (next.js: 5ms, application-code: 25ms)
+ GET /enciclopedia 200 in 48ms (next.js: 7ms, application-code: 42ms)
+ GET /asistente 200 in 39ms (next.js: 8ms, application-code: 31ms)
+ GET /finder 200 in 36ms (next.js: 6ms, application-code: 30ms)
+ GET /guia 200 in 1460ms (next.js: 125ms, application-code: 1335ms)
+ GET /guia 200 in 100ms (next.js: 18ms, application-code: 82ms)
+ GET /guia 200 in 55ms (next.js: 8ms, application-code: 46ms)
+ GET /guia 200 in 56ms (next.js: 5ms, application-code: 51ms)
+ GET /guia 200 in 74ms (next.js: 6ms, application-code: 68ms)
+ GET /guia 200 in 49ms (next.js: 7ms, application-code: 42ms)
+✓ Compiled in 312ms
+ GET /guia 200 in 459ms (next.js: 203ms, application-code: 255ms)
+ GET /guia 200 in 151ms (next.js: 5ms, application-code: 146ms)
+ GET /guia 200 in 79ms (next.js: 5ms, application-code: 74ms)
+ GET /guia 200 in 688ms (next.js: 326ms, application-code: 362ms)
+ GET /guia 200 in 151ms (next.js: 10ms, application-code: 141ms)
+ GET /guia/glosario 200 in 161ms (next.js: 92ms, application-code: 69ms)
+ GET /guia 200 in 64ms (next.js: 8ms, application-code: 56ms)
+ GET / 200 in 127ms (next.js: 27ms, application-code: 100ms)
+ GET / 200 in 404ms (next.js: 5ms, application-code: 399ms)
+ GET / 200 in 1709ms (next.js: 7ms, application-code: 1702ms)
+ GET / 200 in 345ms (next.js: 93ms, application-code: 252ms)
+ GET / 200 in 126ms (next.js: 9ms, application-code: 117ms)
+○ Compiling /_not-found/page ...
+ GET /comunidad 404 in 5.1s (next.js: 4.8s, application-code: 346ms)
+ GET /comunidad 404 in 1024ms (next.js: 31ms, application-code: 993ms)
+ GET /comunidad 404 in 1303ms (next.js: 74ms, application-code: 1229ms)
+ GET /comunidad 404 in 18ms (next.js: 8ms, application-code: 9ms)
+ GET /comunidad 404 in 164ms (next.js: 7ms, application-code: 158ms)
+ GET /guia 200 in 111ms (next.js: 30ms, application-code: 81ms)
+ GET /guia/glosario 200 in 56ms (next.js: 20ms, application-code: 36ms)
+ GET /guia/glosario 200 in 33ms (next.js: 11ms, application-code: 22ms)
+ GET / 200 in 7.5s (next.js: 336ms, application-code: 7.2s)
+ GET / 200 in 3.1s (next.js: 376ms, application-code: 2.7s)

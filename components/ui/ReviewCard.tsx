@@ -10,9 +10,9 @@ interface ReviewCardProps {
 
 export function ReviewCard({ username, ciudad, rating, texto, tags }: ReviewCardProps) {
   return (
-    <div className="bg-white border-b border-[#E8E8E8] py-8 flex gap-6">
+    <div className="bg-white border-b border-border py-8 flex gap-6">
       <div className="shrink-0 flex flex-col items-center gap-2">
-        <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white font-serif text-xl">
+        <div className="w-12 h-12 rounded-full bg-sapphire flex items-center justify-center text-white font-serif text-xl">
           {username.charAt(0).toUpperCase()}
         </div>
       </div>
@@ -27,7 +27,7 @@ export function ReviewCard({ username, ciudad, rating, texto, tags }: ReviewCard
             {Array.from({ length: 5 }).map((_, i) => (
               <Star 
                 key={i} 
-                className={`w-3.5 h-3.5 ${i < rating ? 'fill-black text-black' : 'fill-transparent text-[#E8E8E8]'}`} 
+                className={`w-3.5 h-3.5 ${i < rating ? 'fill-sapphire text-sapphire' : 'fill-transparent text-[#E8E8E8]'}`}
               />
             ))}
           </div>

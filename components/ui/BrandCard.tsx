@@ -11,8 +11,8 @@ interface BrandCardProps {
 export function BrandCard({ nombre, pais, fraganciasCount, slug }: BrandCardProps) {
   return (
     <Link href={`/enciclopedia/marcas/${slug}`} className="block group">
-      <div className="bg-white border border-[#E8E8E8] transition-all duration-400 ease-out hover:-translate-y-1 hover:border-black hover:shadow-lg overflow-hidden">
-        <div className="aspect-[3/2] relative bg-[#F5F5F5] overflow-hidden">
+      <div className="bg-white border border-border transition-all duration-400 ease-out hover:-translate-y-1 hover:border-sapphire hover:shadow-[0_16px_48px_rgba(27,55,96,0.12)] overflow-hidden">
+        <div className="aspect-[3/2] relative bg-gray-light overflow-hidden">
           <img 
             src={getBrandImage(nombre)} 
             alt={nombre} 

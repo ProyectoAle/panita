@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white border-t border-[#2A2A2A] pt-20 pb-10">
+    <footer className="bg-black text-white border-t border-gray-dark pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           {/* Col 1 */}
@@ -48,7 +48,7 @@ export function Footer() {
         </div>
 
         {/* Newsletter */}
-        <div className="border-t border-[#2A2A2A] pt-12 pb-12 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="border-t border-gray-dark pt-12 pb-12 flex flex-col md:flex-row justify-between items-center gap-6">
           <div>
             <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase mb-2">Novedades y Lanzamientos</h4>
             <p className="font-sans text-[13px] text-gray-400">Suscribite para enterarte antes que nadie.</p>
@@ -59,14 +59,14 @@ export function Footer() {
               placeholder="Tu email" 
               className="bg-transparent border-b border-white text-white px-0 py-2 w-full md:w-64 focus:outline-none focus:border-gray-400 transition-colors font-sans text-sm rounded-none"
             />
-            <button className="ml-4 px-6 py-2 border border-white text-xs tracking-[0.1em] uppercase hover:bg-white hover:text-black transition-colors rounded-none">
+            <button className="ml-4 px-6 py-2 border border-white text-xs tracking-[0.1em] uppercase hover:bg-sapphire hover:border-sapphire hover:text-white transition-colors rounded-none">
               Suscribirse
             </button>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-[#2A2A2A] pt-8 flex flex-col md:flex-row justify-between items-center font-sans text-[11px] text-gray-500 tracking-wider">
+        <div className="border-t border-gray-dark pt-8 flex flex-col md:flex-row justify-between items-center font-sans text-[11px] text-gray-500 tracking-wider">
           <p>© 2025 Bissoux · Ciudad del Este, Paraguay</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/terminos" className="hover:text-white transition-colors">Términos</Link>

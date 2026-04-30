@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Inter+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
 @theme {
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'Cormorant Garamond', serif;
@@ -12,31 +15,31 @@
   --color-gray-mid: #4A4A4A;
   --color-gray-light: #F5F5F5;
   --color-border: #E8E8E8;
+  --color-bg-soft: #FAFAFA;
+
+  --color-sapphire: #1B3760;
+  --color-sapphire-mid: #2558A8;
+  --color-sapphire-subtle: #EBF0F8;
+
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.12);
+  --shadow-blue: 0 20px 60px rgba(27, 55, 96, 0.14);
+
+  --ease-editorial: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ============================================
+   BASE
+   ============================================ */
 @layer base {
   body {
     background-color: var(--color-white);
     color: var(--color-black);
     font-family: var(--font-sans);
-    @apply antialiased selection:bg-black selection:text-white;
-  }
-}
-
-@layer utilities {
-  .glass {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.10);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    @apply antialiased selection:bg-sapphire selection:text-white;
   }
 
-  .text-price {
-    font-family: var(--font-mono);
-    font-weight: 700;
-  }
-
-  /* Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -48,9 +51,26 @@
     background: var(--color-border);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-gray-mid);
+    background: var(--color-sapphire-mid);
   }
-  
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .text-price {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
   .dark-scrollbar::-webkit-scrollbar-track {
     background: var(--color-black);
   }
@@ -60,11 +80,22 @@
   .dark-scrollbar::-webkit-scrollbar-thumb:hover {
     background: var(--color-gray-mid);
   }
+
+  /* Editorial label: usar en overlines y badges del sistema */
+  .editorial-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gray-mid);
+  }
 }
 
-/* Global Animations */
+/* ============================================
+   ANIMATIONS
+   ============================================ */
 @keyframes float {
-  from { transform: translateY(0px); }
+  from { transform: translateY(0); }
   to { transform: translateY(-18px); }
 }
 
@@ -72,34 +103,68 @@
   animation: float 3s ease-in-out infinite alternate;
 }
 
-/* Custom Cursor Styles */
-body {
-  cursor: none;
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.custom-cursor {
-  width: 8px;
-  height: 8px;
-  background-color: #000;
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, background-color 0.2s;
+/* Respeta usuarios con reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.custom-cursor.active {
-  width: 40px;
-  height: 40px;
-  background-color: rgba(0, 0, 0, 0.1);
-  border: 1px solid #000;
-}
+/* ============================================
+   CUSTOM CURSOR
+   Solo activo en dispositivos con puntero fino + hover real
+   (desactivado automáticamente en mobile/tablet/touch)
+   ============================================ */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
 
-.dark-mode-cursor .custom-cursor {
-  background-color: #fff;
-}
-.dark-mode-cursor .custom-cursor.active {
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid #fff;
+  body {
+    cursor: none !important;
+  }
+
+  /* Excepciones mínimas para elementos que de verdad necesitan cursor default */
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  .custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-black);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+    cursor: none !important;
+  }
+
+  .custom-cursor.active {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--color-black);
+  }
+
 }

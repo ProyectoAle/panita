@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Search } from 'lucide-react'
 
@@ -51,14 +51,14 @@ export function VideoHero({
 
       {/* ── Backdrop BISSOUX text ── */}
       <div
-        className="absolute inset-0 flex items-center justify-end pr-8 pointer-events-none select-none overflow-hidden"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
         style={{ zIndex: 1 }}
       >
         <span
           className="font-serif font-bold text-white leading-none"
           style={{
             fontSize: 'clamp(80px, 20vw, 240px)',
-            opacity: visible ? 0.04 : 0,
+            opacity: visible ? 0.12 : 0,
             transform: visible ? 'translateX(0)' : 'translateX(60px)',
             transition: 'opacity 2s ease, transform 2s ease',
             transitionDelay: '0.8s',
@@ -88,7 +88,7 @@ export function VideoHero({
         )}
 
         {/* Headline — line by line animation */}
-        <h1 className="font-serif font-light text-white leading-[1.05] mb-8" style={{ fontSize: 'clamp(48px, 7vw, 110px)' }}>
+        <h1 className="font-serif font-light text-white/70 leading-[1.05] mb-8" style={{ fontSize: 'clamp(48px, 7vw, 110px)' }}>
           {lines.map((line, i) => (
             <span key={i} className="block overflow-hidden">
               <span
