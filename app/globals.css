@@ -34,8 +34,8 @@
    ============================================ */
 @layer base {
   body {
-    background-color: var(--color-white);
-    color: var(--color-black);
+    background-color: var(--color-black);
+    color: var(--color-white);
     font-family: var(--font-sans);
     @apply antialiased selection:bg-sapphire selection:text-white;
   }
@@ -44,12 +44,15 @@
     width: 6px;
     height: 6px;
   }
+
   ::-webkit-scrollbar-track {
     background: var(--color-white);
   }
+
   ::-webkit-scrollbar-thumb {
     background: var(--color-border);
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-sapphire-mid);
   }
@@ -74,9 +77,11 @@
   .dark-scrollbar::-webkit-scrollbar-track {
     background: var(--color-black);
   }
+
   .dark-scrollbar::-webkit-scrollbar-thumb {
     background: var(--color-gray-dark);
   }
+
   .dark-scrollbar::-webkit-scrollbar-thumb:hover {
     background: var(--color-gray-mid);
   }
@@ -95,8 +100,13 @@
    ANIMATIONS
    ============================================ */
 @keyframes float {
-  from { transform: translateY(0); }
-  to { transform: translateY(-18px); }
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-18px);
+  }
 }
 
 .animate-float {
@@ -108,6 +118,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -116,6 +127,7 @@
 
 /* Respeta usuarios con reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

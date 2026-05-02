@@ -1,0 +1,2150 @@
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndMaybeFocusHandler cacheNode={{rsc:{...}, ...}}>
+        <InnerScrollAndFocusHandlerOld focusAndScrollRef={{scrollRef:null, ...}} cacheNode={{rsc:{...}, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="opium-ysl-..." loading={null}>
+              <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+                <RedirectBoundary>
+                  <RedirectErrorBoundary router={{...}}>
+                    <InnerLayoutRouter url="/catalogo/..." tree={[...]} params={{slug:"opiu..."}} ...>
+                      <SegmentViewNode type="page" pagePath="catalogo/[...">
+                        <SegmentTrieNode>
+                        <ClientPageRoot Component={function ProductoPage} serverProvidedParams={{...}}>
+                          <ProductoPage params={Promise} searchParams={Promise}>
+                            <div
++                             className="min-h-screen pt-24 pb-20"
+-                             className="min-h-screen bg-white pt-[72px]"
+                            >
+                              <div
++                               className="max-w-5xl mx-auto px-4"
+-                               className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8"
+                              >
+                                <nav
++                                 className="text-xs text-[#606060] mb-8 flex items-center gap-2 flex-wrap"
+-                                 className="editorial-label flex items-center gap-2 flex-wrap"
+                                >
+                                  <LinkComponent href="/" className="hover:text...">
+                                    <a
++                                     className="hover:text-white transition-colors"
+-                                     className="hover:text-black transition-colors"
+                                      ref={function}
+                                      onClick={function onClick}
+                                      onMouseEnter={function onMouseEnter}
+                                      onTouchStart={function onTouchStart}
+                                      href="/"
+-                                     style={{transition-timing-function:"cubic-bezi..."}}
+                                    >
++                                     Inicio
+                                  <span
+-                                   className="text-border opacity-60"
+                                  >
++                                   /
+                                  <LinkComponent href="/tienda" className="hover:text...">
+                                    <a
++                                     className="hover:text-white transition-colors"
+-                                     className="hover:text-black transition-colors"
+                                      ref={function}
+                                      onClick={function onClick}
+                                      onMouseEnter={function onMouseEnter}
+                                      onTouchStart={function onTouchStart}
+                                      href="/tienda"
+-                                     style={{transition-timing-function:"cubic-bezi..."}}
+                                    >
++                                     Tienda
+                                  <span
+-                                   className="text-border opacity-60"
+                                  >
++                                   /
+                                  <span
++                                   className="text-white"
+-                                   className="text-black"
+                                  >
++                                   Opium
++                               <div className="grid md:grid-cols-2 gap-12 items-start">
+                      ...
+                    ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at div (<anonymous>)
+    at ProductoPage (app/catalogo/[slug]/page.tsx:41:57)
+  39 |           </Link>
+  40 |           <span className="text-border opacity-60">/</span>
+> 41 |           <span className="text-black">{fragancia.nombre}</span>
+     |                                                         ^
+  42 |         </nav>
+  43 |       </div>
+  44 |
+⨯ ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+
+./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+⨯ ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+
+./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+⨯ ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+
+./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+⨯ ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+
+./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+⨯ ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+
+./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+  [90m 7 |[0m [36mimport[0m { [33mPerspectiveCamera[0m } [36mfrom[0m [32m'@react-three/drei'[0m
+  [90m 8 |[0m [36mimport[0m { degToRad } [36mfrom[0m [32m'three/src/math/MathUtils.js'[0m
+[31m[1m>[0m [90m 9 |[0m [36mimport[0m { [33mArrowRight[0m, [33mGithub[0m, [33mStar[0m } [36mfrom[0m [32m'lucide-react'[0m
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m10 |[0m
+  [90m11 |[0m [36mtype[0m [33mUniformValue[0m = [33mTHREE[0m.[33mIUniform[0m<unknown> | unknown
+  [90m12 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+[browser] Uncaught Error: ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+    at <unknown> (Error: ./components/ui/ethereal-beams-hero.tsx:9:1)
+    at <unknown> (Error: (./components/ui/ethereal-beams-hero.tsx:9:1)
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] Uncaught Error: ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx
+
+
+    at <unknown> (Error: ./components/ui/ethereal-beams-hero.tsx:9:1)
+    at <unknown> (Error: (./components/ui/ethereal-beams-hero.tsx:9:1)
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+[browser] ./components/ui/ethereal-beams-hero.tsx:9:1
+Export Github doesn't exist in target module
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Github, Star } from 'lucide-react'
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 |
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.js [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./components/ui/ethereal-beams-hero.tsx
+    ./app/page.tsx 
+⨯ Error: Module [project]/node_modules/lucide-react/dist/esm/icons/code.js [app-ssr] (ecmascript) <export default as Code> was instantiated because it was required from module [project]/components/ui/ethereal-beams-hero.tsx [app-ssr] (ecmascript), but the module factory is not available.
+This is often caused by a stale browser cache, misconfigured Cache-Control headers, or a service worker serving outdated responses.
+To fix this, make sure your Cache-Control headers allow revalidation of chunks and review your service worker configuration. As an immediate workaround, try hard-reloading the page, clearing the browser cache, or unregistering any service workers.
+    at module evaluation (components\ui\ethereal-beams-hero.tsx:9:1)
+   7 | import { PerspectiveCamera } from '@react-three/drei'
+   8 | import { degToRad } from 'three/src/math/MathUtils.js'
+>  9 | import { ArrowRight, Code, Star } from 'lucide-react'
+     | ^
+  10 |
+  11 | type UniformValue = THREE.IUniform<unknown> | unknown
+  12 | {
+  digest: '2651033712'
+}
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '291156354'
+}
+[browser] Uncaught ReferenceError: EtherealShadow is not defined
+    at RootLayout (app\layout.tsx:26:10)
+  24 |       </head>
+  25 |       <body className="antialiased min-h-screen relative" suppressHydrationWarning>
+> 26 |         <EtherealShadow
+     |          ^
+  27 |           color="rgba(20, 20, 20, 1)"
+  28 |           animation={{ scale: 100, speed: 50 }}
+  29 |           noise={{ opacity: 0.3, scale: 1.2 }}
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] Can't perform a React state update on a component that hasn't mounted yet. This indicates that you have a side-effect in your render function that asynchronously tries to update the component. Move this work to useEffect instead. 
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollAndMaybeFocusHandler cacheNode={{rsc:Promise, ...}}>
+        <InnerScrollAndFocusHandlerOld focusAndScrollRef={{scrollRef:null, ...}} cacheNode={{rsc:Promise, ...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={<SegmentViewNode>} forbidden={undefined} unauthorized={undefined}>
+                <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<SegmentViewNode>} forbidden={undefined} ...>
+                  <RedirectBoundary>
+                    <RedirectErrorBoundary router={{...}}>
+                      <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:Promise, ...}} ...>
+                        <SegmentViewNode type="page" pagePath="page.tsx">
+                          <SegmentTrieNode>
+                          <Home>
+                            <main className="overflow-x...">
+                              <VideoHero youtubeId="W0Cxdr63hQQ" overline="LA REFEREN..." headline={"Una frag..."} ...>
++                               <section className="relative w-full h-screen overflow-hidden bg-black">
+-                               <div className="relative min-h-screen w-full overflow-hidden bg-black">
+                              ...
+                        ...
+                      ...
+          ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at section (<anonymous>)
+    at Home (app\page.tsx:18:7)
+  16 |
+  17 |       {/* HERO — VIDEO */}
+> 18 |       <VideoHero
+     |       ^
+  19 |         youtubeId="W0Cxdr63hQQ"
+  20 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  21 |         headline={"Una fragancia\npara cada historia."}
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+⨯ ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10"> {
+  digest: '796116712'
+}
+[browser] Uncaught ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10">
+[browser] Uncaught ReferenceError: BeamsBackground is not defined
+    at RootLayout (app\layout.tsx:25:10)
+  23 |       </head>
+  24 |       <body className="antialiased min-h-screen relative overflow-x-hidden" style={{ backg...
+> 25 |         <BeamsBackground />
+     |          ^
+  26 |         <CustomCursor />
+  27 |         <Navbar />
+  28 |         <main className="relative z-10">
+⨯ ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  [90m116 |[0m       {[90m/* INSTAGRAM */[0m}
+  [90m117 |[0m       <[33mInstagramGrid[0m />
+[31m[1m>[0m [90m118 |[0m     </main>
+  [90m    |[0m       [31m[1m^^^^[0m
+  [90m119 |[0m   )
+  [90m120 |[0m }
+  [90m121 |[0m
+
+Parsing ecmascript source code failed
+
+
+⨯ ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  [90m116 |[0m       {[90m/* INSTAGRAM */[0m}
+  [90m117 |[0m       <[33mInstagramGrid[0m />
+[31m[1m>[0m [90m118 |[0m     </main>
+  [90m    |[0m       [31m[1m^^^^[0m
+  [90m119 |[0m   )
+  [90m120 |[0m }
+  [90m121 |[0m
+
+Parsing ecmascript source code failed
+
+
+[browser] ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  116 |       {/* INSTAGRAM */}
+  117 |       <InstagramGrid />
+> 118 |     </main>
+      |       ^^^^
+  119 |   )
+  120 | }
+  121 |
+
+Parsing ecmascript source code failed 
+⨯ ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  [90m116 |[0m       {[90m/* INSTAGRAM */[0m}
+  [90m117 |[0m       <[33mInstagramGrid[0m />
+[31m[1m>[0m [90m118 |[0m     </main>
+  [90m    |[0m       [31m[1m^^^^[0m
+  [90m119 |[0m   )
+  [90m120 |[0m }
+  [90m121 |[0m
+
+Parsing ecmascript source code failed
+
+
+⨯ ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  [90m116 |[0m       {[90m/* INSTAGRAM */[0m}
+  [90m117 |[0m       <[33mInstagramGrid[0m />
+[31m[1m>[0m [90m118 |[0m     </main>
+  [90m    |[0m       [31m[1m^^^^[0m
+  [90m119 |[0m   )
+  [90m120 |[0m }
+  [90m121 |[0m
+
+Parsing ecmascript source code failed
+
+
+[browser] Uncaught Error: ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  116 |       {/* INSTAGRAM */}
+  117 |       <InstagramGrid />
+> 118 |     </main>
+      |       ^^^^
+  119 |   )
+  120 | }
+  121 |
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (Error: ./app/page.tsx:118:7)
+    at <unknown> (Error: (./app/page.tsx:118:7)
+[browser] Uncaught Error: ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  116 |       {/* INSTAGRAM */}
+  117 |       <InstagramGrid />
+> 118 |     </main>
+      |       ^^^^
+  119 |   )
+  120 | }
+  121 |
+
+Parsing ecmascript source code failed
+
+
+    at <unknown> (Error: ./app/page.tsx:118:7)
+    at <unknown> (Error: (./app/page.tsx:118:7)
+[browser] ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  116 |       {/* INSTAGRAM */}
+  117 |       <InstagramGrid />
+> 118 |     </main>
+      |       ^^^^
+  119 |   )
+  120 | }
+  121 |
+
+Parsing ecmascript source code failed 
+[browser] ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  116 |       {/* INSTAGRAM */}
+  117 |       <InstagramGrid />
+> 118 |     </main>
+      |       ^^^^
+  119 |   )
+  120 | }
+  121 |
+
+Parsing ecmascript source code failed 
+[browser] ./app/page.tsx:118:7
+Expected '>', got 'ident'
+  116 |       {/* INSTAGRAM */}
+  117 |       <InstagramGrid />
+> 118 |     </main>
+      |       ^^^^
+  119 |   )
+  120 | }
+  121 |
+
+Parsing ecmascript source code failed 
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+⨯ ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."} {
+  digest: '3727641161'
+}
+[browser] Uncaught ReferenceError: VideoHero is not defined
+    at Home (app\page.tsx:17:8)
+  15 |
+  16 |       {/* HERO — VIDEO */}
+> 17 |       <VideoHero
+     |        ^
+  18 |         youtubeId="W0Cxdr63hQQ"
+  19 |         overline="LA REFERENCIA DE PERFUMERÍA EN PARAGUAY"
+  20 |         headline={"Una fragancia\npara cada historia."}
+⨯ ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:45:10)
+  43 |       {/* FINDER + ASISTENTE */}
+  44 |       <section className="relative py-32 px-4 bg-black">
+> 45 |         <EtherealShadow
+     |          ^
+  46 |           color="rgba(128, 128, 128, 1)"
+  47 |           animation={{ scale: 60, speed: 70 }}
+  48 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '157018513'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:45:10)
+  43 |       {/* FINDER + ASISTENTE */}
+  44 |       <section className="relative py-32 px-4 bg-black">
+> 45 |         <EtherealShadow
+     |          ^
+  46 |           color="rgba(128, 128, 128, 1)"
+  47 |           animation={{ scale: 60, speed: 70 }}
+  48 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '157018513'
+}
+[browser] Uncaught ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:45:10)
+  43 |       {/* FINDER + ASISTENTE */}
+  44 |       <section className="relative py-32 px-4 bg-black">
+> 45 |         <EtherealShadow
+     |          ^
+  46 |           color="rgba(128, 128, 128, 1)"
+  47 |           animation={{ scale: 60, speed: 70 }}
+  48 |           noise={{ opacity: 0.3, scale: 1.2 }}
+⨯ ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:44:10)
+  42 |       {/* FINDER + ASISTENTE */}
+  43 |       <section className="relative py-32 px-4 bg-black">
+> 44 |         <EtherealShadow
+     |          ^
+  45 |           color="rgba(128, 128, 128, 1)"
+  46 |           animation={{ scale: 60, speed: 70 }}
+  47 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '157018513'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:44:10)
+  42 |       {/* FINDER + ASISTENTE */}
+  43 |       <section className="relative py-32 px-4 bg-black">
+> 44 |         <EtherealShadow
+     |          ^
+  45 |           color="rgba(128, 128, 128, 1)"
+  46 |           animation={{ scale: 60, speed: 70 }}
+  47 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '157018513'
+}
+[browser] Uncaught ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:45:10)
+  43 |       {/* FINDER + ASISTENTE */}
+  44 |       <section className="relative py-32 px-4 bg-black">
+> 45 |         <EtherealShadow
+     |          ^
+  46 |           color="rgba(128, 128, 128, 1)"
+  47 |           animation={{ scale: 60, speed: 70 }}
+  48 |           noise={{ opacity: 0.3, scale: 1.2 }}
+⨯ ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:33:10)
+  31 |       {/* FINDER + ASISTENTE */}
+  32 |       <section className="relative py-32 px-4 bg-black">
+> 33 |         <EtherealShadow
+     |          ^
+  34 |           color="rgba(128, 128, 128, 1)"
+  35 |           animation={{ scale: 60, speed: 70 }}
+  36 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '157018513'
+}
+⨯ ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:33:10)
+  31 |       {/* FINDER + ASISTENTE */}
+  32 |       <section className="relative py-32 px-4 bg-black">
+> 33 |         <EtherealShadow
+     |          ^
+  34 |           color="rgba(128, 128, 128, 1)"
+  35 |           animation={{ scale: 60, speed: 70 }}
+  36 |           noise={{ opacity: 0.3, scale: 1.2 }} {
+  digest: '157018513'
+}
+[browser] Uncaught ReferenceError: EtherealShadow is not defined
+    at Home (app\page.tsx:45:10)
+  43 |       {/* FINDER + ASISTENTE */}
+  44 |       <section className="relative py-32 px-4 bg-black">
+> 45 |         <EtherealShadow
+     |          ^
+  46 |           color="rgba(128, 128, 128, 1)"
+  47 |           animation={{ scale: 60, speed: 70 }}
+  48 |           noise={{ opacity: 0.3, scale: 1.2 }}
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.

@@ -3,6 +3,7 @@ import './globals.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { CustomCursor } from '@/components/ui/CustomCursor'
+import { BeamsBackground } from '@/components/ui/beams-background'
 
 export const metadata: Metadata = {
   title: 'BISSOUX — Una fragancia para cada historia.',
@@ -15,18 +16,31 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning style={{ background: '#0A0A0A' }}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
       </head>
-      <body className="antialiased" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        style={{
+          background: '#0A0A0A',
+          margin: 0,
+          padding: 0,
+          minHeight: '100vh',
+          color: '#FFFFFF',
+        }}
+      >
+        <BeamsBackground />
         <CustomCursor />
         <Navbar />
-        {children}
+        <main style={{ position: 'relative', zIndex: 10 }}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
   )
 }
+

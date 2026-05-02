@@ -61,10 +61,31 @@ export default function CatalogoPage() {
   const [categoria, setCategoria] = useState<Categoria>('Todas')
   const [genero, setGenero] = useState<Genero>('Todos')
 
-  const productos = DEMO_FRAGANCIAS.filter(f => f.precioPYG.bissoux !== null)
+  const categoriaMap: Record<Categoria, string | null> = {
+    Todas: null,
+    Diseñador: 'diseñador',
+    Nicho: 'nicho',
+    Árabe: 'arabe',
+    Dupe: 'dupe',
+  }
+  const generoMap: Record<Genero, string | null> = {
+    Todos: null,
+    Masculino: 'masculino',
+    Femenino: 'femenino',
+    Unisex: 'unisex',
+  }
+
+  const productos = DEMO_FRAGANCIAS.filter(f => {
+    if (f.precioPYG.bissoux === null) return false
+    const catFilter = categoriaMap[categoria]
+    if (catFilter !== null && f.categoria !== catFilter) return false
+    const genFilter = generoMap[genero]
+    if (genFilter !== null && f.genero !== genFilter) return false
+    return true
+  })
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-transparent min-h-screen">
 
       {/* ── HERO ── */}
       <CinematicHero
@@ -130,11 +151,17 @@ export default function CatalogoPage() {
 
       {/* ── GRID DE PRODUCTOS ── */}
       <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {productos.map(f => (
-            <ProductCard key={f.id} fragancia={f} />
-          ))}
-        </div>
+        {productos.length === 0 ? (
+          <p className="text-center text-neutral-400 text-sm tracking-widest uppercase py-24" style={tabStyle}>
+            Sin resultados para esta selección
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {productos.map(f => (
+              <ProductCard key={f.id} fragancia={f} />
+            ))}
+          </div>
+        )}
       </div>
     </main>
   )
