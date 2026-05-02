@@ -419,7 +419,7 @@ export function BeamsBackground({
   beamWidth = 2.5,
   beamHeight = 18,
   beamNumber = 15,
-  lightColor = '#ffffff',
+  lightColor = '#8B8B8B',
   speed = 2.5,
   noiseIntensity = 2,
   scale = 0.15,
@@ -438,7 +438,7 @@ export function BeamsBackground({
           height: '100vh',
           zIndex: -10,
           pointerEvents: 'none',
-          background: '#0A0A0A',
+          background: 'linear-gradient(135deg, #F8F8F8 0%, #E8E8E8 50%, #D8D8D8 100%)',
         }}
       >
         <Beams

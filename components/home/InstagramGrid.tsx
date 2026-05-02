@@ -2,9 +2,9 @@ import { HERO_IMAGES } from '@/lib/images'
 
 export function InstagramGrid() {
   return (
-    <section aria-labelledby="instagram-heading" className="bg-black min-h-[70vh] flex flex-col items-center justify-center py-20 px-4 border-y border-gray-dark">
+    <section aria-labelledby="instagram-heading" className="bg-white min-h-[70vh] flex flex-col items-center justify-center py-20 px-4 border-y border-border">
       <header className="text-center mb-16">
-        <h2 id="instagram-heading" className="font-serif text-[80px] leading-none text-white mb-4 hover:opacity-70 transition-opacity">
+        <h2 id="instagram-heading" className="font-serif text-[80px] leading-none text-black mb-4 hover:opacity-70 transition-opacity">
           <a href="https://instagram.com/bissoux.py" target="_blank" rel="noopener noreferrer">@bissoux.py</a>
         </h2>
         <p className="font-sans text-[15px] text-gray-mid tracking-wide">
@@ -12,7 +12,7 @@ export function InstagramGrid() {
         </p>
       </header>
 
-      <ul className="w-full max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-0 border border-gray-dark">
+      <ul className="w-full max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-0 border border-border">
         {Array.from({ length: 6 }).map((_, i) => (
           <li key={i}>
             <a
@@ -20,7 +20,7 @@ export function InstagramGrid() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Ver post ${i + 1} en Instagram de @bissoux.py`}
-              className="block aspect-square relative group overflow-hidden bg-gray-dark border-[0.5px] border-gray-dark"
+              className="block aspect-square relative group overflow-hidden bg-gray-light border-[0.5px] border-border"
             >
               <img
                 src={HERO_IMAGES[i % HERO_IMAGES.length]}

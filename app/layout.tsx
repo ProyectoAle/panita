@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" suppressHydrationWarning style={{ background: '#0A0A0A' }}>
+    <html lang="es" suppressHydrationWarning style={{ background: '#F8F8F8' }}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -25,11 +25,11 @@ export default function RootLayout({
       <body
         suppressHydrationWarning
         style={{
-          background: '#0A0A0A',
+          background: 'linear-gradient(135deg, #F8F8F8 0%, #E8E8E8 50%, #D8D8D8 100%)',
           margin: 0,
           padding: 0,
           minHeight: '100vh',
-          color: '#FFFFFF',
+          color: '#1A1A1A',
         }}
       >
         <BeamsBackground />
