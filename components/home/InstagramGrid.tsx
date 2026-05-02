@@ -2,12 +2,12 @@ import { HERO_IMAGES } from '@/lib/images'
 
 export function InstagramGrid() {
   return (
-    <section aria-labelledby="instagram-heading" className="bg-white min-h-[70vh] flex flex-col items-center justify-center py-20 px-4 border-y border-border">
+    <section aria-labelledby="instagram-heading" className="bg-white min-h-[70vh] flex flex-col items-center justify-center py-20 px-4">
       <header className="text-center mb-16">
         <h2 id="instagram-heading" className="font-serif text-[80px] leading-none text-black mb-4 hover:opacity-70 transition-opacity">
           <a href="https://instagram.com/bissoux.py" target="_blank" rel="noopener noreferrer">@bissoux.py</a>
         </h2>
-        <p className="font-sans text-[15px] text-gray-mid tracking-wide">
+        <p className="font-sans text-[15px] text-gray-500 tracking-wide">
           Seguinos para inspiración diaria
         </p>
       </header>

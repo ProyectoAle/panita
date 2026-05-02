@@ -47,7 +47,7 @@ export function FragranceCarousel({ fragancias, title = 'Últimos Ingresos', vie
   }, [fragancias.length])
 
   return (
-    <section className="py-16 bg-white border-y border-border overflow-hidden">
+    <section className="py-16 bg-bg-soft border-y border-border overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 mb-10">
         <div className="flex justify-between items-end">
           <div>
@@ -84,8 +84,8 @@ export function FragranceCarousel({ fragancias, title = 'Últimos Ingresos', vie
         </div>
 
         {/* Fade edges */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#FAFAFA] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#FAFAFA] to-transparent z-10" />
       </div>
     </section>
   )
@@ -108,9 +108,9 @@ function CarouselCard({ fragancia }: { fragancia: Fragancia }) {
         />
       </div>
       <div className="p-4 flex flex-col gap-1">
-        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-gray-mid">{fragancia.marca.nombre}</p>
+        <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-gray-500">{fragancia.marca.nombre}</p>
         <h3 className="font-serif text-[18px] leading-tight text-black line-clamp-1">{fragancia.nombre}</h3>
-        <p className="font-sans text-[11px] text-gray-mid">{fragancia.familia} · {fragancia.concentracion}</p>
+        <p className="font-sans text-[11px] text-gray-400">{fragancia.familia} · {fragancia.concentracion}</p>
         <div className="flex items-center justify-between mt-2 pt-2 border-t border-border">
           <div className="flex items-center gap-1">
             <Star className="w-3 h-3 fill-sapphire text-sapphire" />
