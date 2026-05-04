@@ -44,6 +44,7 @@ export function CinematicHero({
   children
 }: CinematicHeroProps) {
   const [isVisible, setIsVisible] = useState(false)
+  const [responsiveProductSize, setResponsiveProductSize] = useState(productSize)
   const heroRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -64,6 +65,18 @@ export function CinematicHero({
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const handleResize = () => {
+      const viewport = typeof window !== 'undefined' ? window.innerWidth : productSize
+      const size = Math.min(productSize, Math.max(260, viewport * 0.8))
+      setResponsiveProductSize(size)
+    }
+
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [productSize])
+
   const isDark = bgColor === 'black'
   
   const heightClasses = {
@@ -76,7 +89,7 @@ export function CinematicHero({
   }
 
   const ctaClasses = {
-    'black': 'bg-black text-white hover:bg-[#1A1A1A]',
+    'black': 'bg-black text-white hover:bg-gray-dark',
     'white': 'bg-white text-black hover:bg-gray-100',
     'outline-black': 'border border-black text-black hover:bg-black hover:text-white',
     'outline-white': 'border border-white text-white hover:bg-white hover:text-black',
@@ -96,10 +109,10 @@ export function CinematicHero({
   }
 
   return (
-    <div 
+    <div
       ref={heroRef}
       className={cn(
-        "relative w-full flex items-center overflow-hidden transition-all duration-[800ms] ease-in-out",
+        "relative w-full flex items-center overflow-x-hidden transition-all duration-[800ms] ease-in-out",
         heightClasses[height],
         isDark ? "bg-black text-white" : "bg-white text-black",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -125,21 +138,21 @@ export function CinematicHero({
         </>
       )}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full h-full flex flex-1 pt-[72px]">
-        <div className={cn("w-full h-full flex gap-12", containerLayout())}>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full h-full flex flex-1 pt-20 sm:pt-24 md:pt-[72px] pb-8 sm:pb-12">
+        <div className={cn("w-full h-full flex gap-6 sm:gap-8 md:gap-12", containerLayout())}>
           
           {/* Text Content Area */}
-          <div className="flex flex-col z-30 max-w-2xl relative">
+          <div className="flex flex-col z-30 max-w-2xl relative w-full md:w-auto">
             {overline && (
-              <span className="font-sans text-[11px] tracking-[0.3em] uppercase mb-4 opacity-80">
+              <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.3em] uppercase mb-3 sm:mb-4 opacity-80">
                 {overline}
               </span>
             )}
-            <h1 className="font-serif text-[clamp(48px,6vw,96px)] leading-[1.1] font-light whitespace-pre-line mb-6">
+            <h1 className="font-serif text-[clamp(32px,6vw,96px)] leading-[1.1] font-light whitespace-pre-line mb-4 sm:mb-6">
               {headline}
             </h1>
             {subheadline && (
-              <p className="font-sans text-[16px] leading-[1.7] opacity-80 whitespace-pre-line mb-8 max-w-lg">
+              <p className="font-sans text-[14px] sm:text-[16px] leading-[1.7] opacity-80 whitespace-pre-line mb-6 sm:mb-8 max-w-lg">
                 {subheadline}
               </p>
             )}
@@ -183,14 +196,14 @@ export function CinematicHero({
               )}
               
               {/* Product Image */}
-              <div 
+              <div
                 className={cn(
                   "relative z-20 transition-transform duration-700",
                   animateProduct && "animate-float"
                 )}
-                style={{ 
-                  width: productPosition === 'center' ? 'auto' : '100%', 
-                  maxWidth: `${productSize}px`
+                style={{
+                  width: productPosition === 'center' ? 'auto' : '100%',
+                  maxWidth: `${responsiveProductSize}px`
                 }}
               >
                 <img 

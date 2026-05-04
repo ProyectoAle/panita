@@ -26,7 +26,7 @@ export default function GlosarioPage() {
           <span className="text-black">Glosario</span>
         </nav>
 
-        <div className="text-center mb-24 border-b border-[#E8E8E8] pb-16">
+        <div className="text-center mb-24 border-b border-border pb-16">
           <span className="font-sans text-[11px] tracking-[0.2em] uppercase text-black border border-black px-4 py-2 mb-8 inline-block">
             Términos Técnicos
           </span>
@@ -45,7 +45,7 @@ export default function GlosarioPage() {
               className={`px-6 py-3 font-sans text-[11px] tracking-[0.2em] uppercase transition-all border ${
                 tabActiva === tab
                   ? 'bg-black text-white border-black'
-                  : 'bg-white text-gray-400 border-[#E8E8E8] hover:border-black hover:text-black'
+                  : 'bg-white text-gray-400 border-border hover:border-black hover:text-black'
               }`}
             >
               {tab}
@@ -54,16 +54,16 @@ export default function GlosarioPage() {
         </div>
 
         {/* Grid */}
-        <div className="grid md:grid-cols-2 gap-0 border-t border-l border-[#E8E8E8]">
+        <div className="grid md:grid-cols-2 gap-0 border-t border-l border-border">
           {entradas.map(e => (
-            <div key={e.slug} className="border-r border-b border-[#E8E8E8]">
+            <div key={e.slug} className="border-r border-b border-border">
               <GlossaryCard termino={e.termino} pronunciacion={e.pronunciacion} definicion={e.definicion} ejemplo={e.ejemplo} />
             </div>
           ))}
         </div>
 
         {entradas.length === 0 && (
-          <div className="text-center py-32 border border-[#E8E8E8] bg-[#F5F5F5] mt-8">
+          <div className="text-center py-32 border border-border bg-gray-light mt-8">
             <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-gray-400">Términos no encontrados.</p>
           </div>
         )}

@@ -7,7 +7,7 @@ interface GlossaryCardProps {
 
 export function GlossaryCard({ termino, pronunciacion, definicion, ejemplo }: GlossaryCardProps) {
   return (
-    <div className="bg-[#F5F5F5] p-6 transition-all duration-300 hover:bg-black group cursor-default">
+    <div className="bg-gray-light p-8 h-full transition-all duration-300 hover:bg-black group cursor-default">
       <div className="flex items-baseline gap-3 mb-3">
         <h3 className="font-serif text-[28px] text-black group-hover:text-white transition-colors">
           {termino}

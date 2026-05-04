@@ -1,5 +1,178 @@
 import type { Fragancia, Resena, EntradaGlosario } from '@/types/perfume'
 
+export interface MarcaInfo {
+  slug: string
+  nombre: string
+  pais: string
+  fundacion: number
+  fundador: string
+  sede: string
+  historia: string
+  filosofia: string
+  perfumistasIconicos: string[]
+  fragranciasIconicas: string[]
+  imagen: string
+}
+
+export const MARCAS_INFO: Record<string, MarcaInfo> = {
+  "dior": {
+    slug: "dior",
+    nombre: "Dior",
+    pais: "Francia",
+    fundacion: 1946,
+    fundador: "Christian Dior",
+    sede: "París, Francia",
+    historia: "Dior fue fundada en 1946 por Christian Dior en París, revolucionando la moda con su 'New Look'. La división de perfumería nació casi simultáneamente con Miss Dior en 1947, que rendía homenaje a la hermana del diseñador. Desde entonces, Parfums Christian Dior se ha posicionado como una de las casas más prestigiosas del mundo, combinando elegancia francesa con innovación olfativa.",
+    filosofia: "Lujo accesible y elegancia atemporal. Cada fragancia cuenta una historia de feminidad, masculinidad o sofisticación universal.",
+    perfumistasIconicos: ["François Demachy", "Edmond Roudnitska", "Jean-Claude Ellena"],
+    fragranciasIconicas: ["Sauvage", "J'adore", "Miss Dior", "Fahrenheit"],
+    imagen: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1200"
+  },
+  "chanel": {
+    slug: "chanel",
+    nombre: "Chanel",
+    pais: "Francia",
+    fundacion: 1910,
+    fundador: "Coco Chanel",
+    sede: "París, Francia",
+    historia: "Casa fundada por Gabrielle 'Coco' Chanel en 1910. En 1921 lanzaron Chanel No. 5, el perfume más icónico del siglo XX, en colaboración con el perfumista Ernest Beaux. Chanel revolucionó la perfumería al introducir aldehídos sintéticos y al firmar perfumes con un nombre y un número, alejándose de los nombres florales tradicionales.",
+    filosofia: "Minimalismo refinado. 'La elegancia es rechazo', decía Coco. Cada fragancia es una declaración de estilo atemporal.",
+    perfumistasIconicos: ["Ernest Beaux", "Jacques Polge", "Olivier Polge"],
+    fragranciasIconicas: ["No. 5", "Bleu de Chanel", "Coco Mademoiselle", "Allure"],
+    imagen: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200"
+  },
+  "ysl": {
+    slug: "ysl",
+    nombre: "YSL",
+    pais: "Francia",
+    fundacion: 1961,
+    fundador: "Yves Saint Laurent",
+    sede: "París, Francia",
+    historia: "Yves Saint Laurent fundó su casa de moda en 1961 y lanzó su primer perfume, Y, en 1964. Conocido por su audacia y rebeldía, YSL ha creado fragancias controvertidas e icónicas como Opium (1977), que generó escándalo por su nombre y campaña publicitaria. La marca representa la fusión entre arte, moda y sensualidad.",
+    filosofia: "Provocación sofisticada. Fragancias que rompen las reglas y celebran la libertad individual.",
+    perfumistasIconicos: ["Jean-Louis Sieuzac", "Anne Flipo", "Dominique Ropion"],
+    fragranciasIconicas: ["Opium", "Black Opium", "Libre", "La Nuit de l'Homme"],
+    imagen: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1200"
+  },
+  "creed": {
+    slug: "creed",
+    nombre: "Creed",
+    pais: "Reino Unido",
+    fundacion: 1760,
+    fundador: "James Henry Creed",
+    sede: "París (originalmente Londres)",
+    historia: "Casa Creed fue fundada en Londres en 1760 como sastrería real, atendiendo a la realeza británica y europea. Eventualmente se mudaron a París y se convirtieron en una de las casas de perfumería más antiguas y prestigiosas del mundo. Cada Creed es elaborado a mano siguiendo técnicas centenarias, usando materias primas de la más alta calidad.",
+    filosofia: "Tradición artesanal y exclusividad. Perfumería como arte centenario, sin compromiso en ingredientes ni proceso.",
+    perfumistasIconicos: ["Olivier Creed", "Erwin Creed"],
+    fragranciasIconicas: ["Aventus", "Green Irish Tweed", "Royal Oud", "Silver Mountain Water"],
+    imagen: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200"
+  },
+  "lattafa": {
+    slug: "lattafa",
+    nombre: "Lattafa",
+    pais: "Emiratos Árabes",
+    fundacion: 1980,
+    fundador: "Familia Lattafa",
+    sede: "Sharjah, Emiratos Árabes",
+    historia: "Lattafa Perfumes nació en los Emiratos Árabes Unidos como una casa familiar dedicada a la perfumería árabe tradicional. Se ha convertido en una de las marcas más reconocidas del Medio Oriente, famosa por crear fragancias inspiradas en perfumes occidentales de lujo a precios accesibles, con una calidad sorprendente y una longevidad excepcional.",
+    filosofia: "Lujo árabe accesible. La esencia de la perfumería oriental al alcance de todos.",
+    perfumistasIconicos: ["Equipo interno"],
+    fragranciasIconicas: ["Oud for Glory", "Khamrah", "Yara", "Asad"],
+    imagen: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1200"
+  },
+  "al-haramain": {
+    slug: "al-haramain",
+    nombre: "Al Haramain",
+    pais: "Arabia Saudita",
+    fundacion: 1970,
+    fundador: "Familia Al Haramain",
+    sede: "Dubái, Emiratos Árabes",
+    historia: "Al Haramain Perfumes fue fundada en 1970 y se ha convertido en una de las casas de perfumería árabe más respetadas del mundo. Su nombre significa 'las dos mezquitas sagradas' en árabe. La marca es conocida por su uso magistral del oud, ámbar y rosa de Taif, ofreciendo composiciones profundas que capturan la esencia del lujo del Medio Oriente.",
+    filosofia: "Devoción a la perfumería árabe pura. Cada fragancia honra siglos de tradición olfativa oriental.",
+    perfumistasIconicos: ["Maestros perfumistas árabes anónimos"],
+    fragranciasIconicas: ["Amber Oud", "L'Aventure", "Junoon", "Madinah"],
+    imagen: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1200"
+  },
+  "carolina-herrera": {
+    slug: "carolina-herrera",
+    nombre: "Carolina Herrera",
+    pais: "Venezuela",
+    fundacion: 1981,
+    fundador: "Carolina Herrera",
+    sede: "Nueva York, Estados Unidos",
+    historia: "Carolina Herrera, diseñadora venezolana, fundó su casa de moda en Nueva York en 1981. Su primer perfume, Carolina Herrera, fue lanzado en 1988 con notas florales blancas. La marca se ha distinguido por sus frascos de diseño icónico —como el famoso stiletto de Good Girl— y por capturar la elegancia sofisticada de la mujer moderna.",
+    filosofia: "Sofisticación contemporánea con un toque latino. Frascos que son obras de arte por sí mismos.",
+    perfumistasIconicos: ["Louise Turner", "Quentin Bisch"],
+    fragranciasIconicas: ["Good Girl", "212", "CH", "Bad Boy"],
+    imagen: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1200"
+  },
+  "giorgio-armani": {
+    slug: "giorgio-armani",
+    nombre: "Giorgio Armani",
+    pais: "Italia",
+    fundacion: 1975,
+    fundador: "Giorgio Armani",
+    sede: "Milán, Italia",
+    historia: "Giorgio Armani fundó su casa de moda en 1975 en Milán. La división de perfumería comenzó en 1982 con Armani pour Homme. En 1996 lanzó Acqua di Giò, uno de los perfumes masculinos más vendidos de toda la historia. Armani Beauty ha definido la elegancia mediterránea y minimalista en la perfumería contemporánea.",
+    filosofia: "Elegancia minimalista italiana. Frescura mediterránea y sofisticación urbana.",
+    perfumistasIconicos: ["Alberto Morillas", "Annick Menardo"],
+    fragranciasIconicas: ["Acqua di Giò", "Sì", "Code", "My Way"],
+    imagen: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=1200"
+  },
+  "versace": {
+    slug: "versace",
+    nombre: "Versace",
+    pais: "Italia",
+    fundacion: 1978,
+    fundador: "Gianni Versace",
+    sede: "Milán, Italia",
+    historia: "Gianni Versace fundó su casa en 1978 en Milán, revolucionando la moda con un estilo audaz, sensual y barroco. Tras el trágico asesinato de Gianni en 1997, su hermana Donatella tomó el liderazgo creativo. Las fragancias Versace reflejan la esencia de la marca: opulencia mediterránea, sensualidad y poder.",
+    filosofia: "Hedonismo italiano. Fragancias para ser vistas, sentidas y recordadas.",
+    perfumistasIconicos: ["Aurelien Guichard", "Alberto Morillas"],
+    fragranciasIconicas: ["Eros", "Bright Crystal", "Dylan Blue", "Pour Homme"],
+    imagen: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1200"
+  },
+  "prada": {
+    slug: "prada",
+    nombre: "Prada",
+    pais: "Italia",
+    fundacion: 1913,
+    fundador: "Mario Prada",
+    sede: "Milán, Italia",
+    historia: "Prada fue fundada en 1913 en Milán como una tienda de marroquinería. Bajo el liderazgo de Miuccia Prada desde 1978, la casa se convirtió en una de las marcas de lujo más influyentes del mundo. Su línea de perfumes, lanzada en 2004, refleja el enfoque intelectual y vanguardista de la casa, combinando ingredientes inesperados con una sofisticación discreta.",
+    filosofia: "Intelectualidad olfativa. Perfumes que desafían convenciones con una sutileza refinada.",
+    perfumistasIconicos: ["Daniela Andrier", "Antoine Maisondieu"],
+    fragranciasIconicas: ["Luna Rossa", "Candy", "L'Homme Prada", "Infusion d'Iris"],
+    imagen: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1200"
+  },
+  "viktor-rolf": {
+    slug: "viktor-rolf",
+    nombre: "Viktor&Rolf",
+    pais: "Países Bajos",
+    fundacion: 1993,
+    fundador: "Viktor Horsting & Rolf Snoeren",
+    sede: "Amsterdam, Países Bajos",
+    historia: "Viktor&Rolf fue fundada en 1993 por los diseñadores holandeses Viktor Horsting y Rolf Snoeren, ambos egresados de la Academia de Arnhem. Conocidos por su enfoque conceptual y artístico de la moda, lanzaron Flowerbomb en 2005, que se convirtió en un éxito masivo. Sus fragancias son extensiones de su visión artística: explosivas, lúdicas y memorables.",
+    filosofia: "Arte conceptual hecho fragancia. Frascos esculturales y composiciones explosivas.",
+    perfumistasIconicos: ["Carlos Benaïm", "Olivier Polge"],
+    fragranciasIconicas: ["Flowerbomb", "Spicebomb", "Bonbon", "Good Fortune"],
+    imagen: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1200"
+  },
+  "bissoux-select": {
+    slug: "bissoux-select",
+    nombre: "Bissoux Select",
+    pais: "Paraguay",
+    fundacion: 2024,
+    fundador: "Bissoux",
+    sede: "Ciudad del Este, Paraguay",
+    historia: "Bissoux Select es la línea propia de dupes premium de Bissoux, lanzada en 2024 desde Ciudad del Este. Cada fragancia está elaborada con materias primas de alta calidad, capturando la esencia de los perfumes más icónicos del mundo a una fracción del precio. Una propuesta paraguaya para democratizar el acceso a perfumería de calidad.",
+    filosofia: "Perfumería accesible sin compromiso de calidad. Hecho en Paraguay con orgullo.",
+    perfumistasIconicos: ["Equipo Bissoux"],
+    fragranciasIconicas: ["Desert Storm", "Velvet Night", "Aqua Royale"],
+    imagen: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=1200"
+  }
+}
+
 export const BISSOUX_BRAND = {
   nombre: "Bissoux",
   slogan: "Perfumes · Flatlay · Inspiración",
@@ -411,6 +584,168 @@ export const DEMO_FRAGANCIAS: Fragancia[] = [
     disponiblePY: true,
     precioPYG: { min: 80000, max: 90000, bissoux: 85000 },
     comunidadPY: { loTienen: 189, loQuieren: 345, loProbaron: 123 }
+  },
+  {
+    id: "frag_09",
+    slug: "j-adore-dior-edp",
+    nombre: "J'adore",
+    marca: { slug: "dior", nombre: "Dior", pais: "Francia" },
+    categoria: "diseñador",
+    concentracion: "EDP",
+    genero: "femenino",
+    familia: "Floral",
+    año: 1999,
+    perfumista: "François Demachy",
+    descripcion: "J'adore es una joya floral clásica de Dior, celebrada por su composición floral absoluta.",
+    imagen: "https://fimgs.net/mdimg/perfume/375x500.32697.jpg",
+    imagenes: ["https://fimgs.net/mdimg/perfume/375x500.32697.jpg"],
+    piramide: {
+      salida: [{ slug: "bergamota", nombre: "Bergamota" }],
+      corazon: [{ slug: "jazmin", nombre: "Jazmín" }],
+      fondo: [{ slug: "almizcle", nombre: "Almizcle" }]
+    },
+    acordes: [{ nombre: "Floral", porcentaje: 95 }],
+    metricas: { longevidad: 8.5, sillage: 8.0, precioCalidad: 7.0, rating: 4.5, totalVotos: 2000, totalReseñas: 450 },
+    ocasiones: ["noche", "formal"],
+    temporadas: ["todo_año"],
+    disponiblePY: true,
+    precioPYG: { min: 250000, max: 320000, bissoux: 280000 },
+    comunidadPY: { loTienen: 654, loQuieren: 987, loProbaron: 321 }
+  },
+  {
+    id: "frag_10",
+    slug: "creed-aventus-edp",
+    nombre: "Aventus",
+    marca: { slug: "creed", nombre: "Creed", pais: "Reino Unido" },
+    categoria: "nicho",
+    concentracion: "EDP",
+    genero: "masculino",
+    familia: "Frutado Amaderado",
+    año: 2010,
+    perfumista: "Olivier Creed",
+    descripcion: "Aventus es una leyenda de la perfumería nicho, famosa por su nota de piña tropical.",
+    imagen: "https://fimgs.net/mdimg/perfume/375x500.32697.jpg",
+    imagenes: ["https://fimgs.net/mdimg/perfume/375x500.32697.jpg"],
+    piramide: {
+      salida: [{ slug: "pina", nombre: "Piña" }],
+      corazon: [{ slug: "jacaranda", nombre: "Jacarandá" }],
+      fondo: [{ slug: "almizcle", nombre: "Almizcle" }]
+    },
+    acordes: [{ nombre: "Frutado", porcentaje: 80 }],
+    metricas: { longevidad: 9.0, sillage: 8.5, precioCalidad: 6.5, rating: 4.7, totalVotos: 3500, totalReseñas: 812 },
+    ocasiones: ["casual", "trabajo"],
+    temporadas: ["todo_año"],
+    disponiblePY: false,
+    precioPYG: { min: 450000, max: 550000, bissoux: null },
+    comunidadPY: { loTienen: 234, loQuieren: 1203, loProbaron: 456 }
+  },
+  {
+    id: "frag_11",
+    slug: "eros-versace-edp",
+    nombre: "Eros",
+    marca: { slug: "versace", nombre: "Versace", pais: "Italia" },
+    categoria: "diseñador",
+    concentracion: "EDP",
+    genero: "masculino",
+    familia: "Aromático",
+    año: 2012,
+    perfumista: "Aurelien Guichard",
+    descripcion: "Eros es una fragancia sensual y poderosa, perfecta para noches memorables.",
+    imagen: "https://fimgs.net/mdimg/perfume/375x500.32697.jpg",
+    imagenes: ["https://fimgs.net/mdimg/perfume/375x500.32697.jpg"],
+    piramide: {
+      salida: [{ slug: "menta", nombre: "Menta" }],
+      corazon: [{ slug: "jazmin", nombre: "Jazmín" }],
+      fondo: [{ slug: "cedro", nombre: "Cedro" }]
+    },
+    acordes: [{ nombre: "Aromático", porcentaje: 75 }],
+    metricas: { longevidad: 8.0, sillage: 8.5, precioCalidad: 7.5, rating: 4.4, totalVotos: 1800, totalReseñas: 420 },
+    ocasiones: ["noche"],
+    temporadas: ["todo_año"],
+    disponiblePY: true,
+    precioPYG: { min: 200000, max: 280000, bissoux: 240000 },
+    comunidadPY: { loTienen: 445, loQuieren: 678, loProbaron: 234 }
+  },
+  {
+    id: "frag_12",
+    slug: "black-opium-ysl-edp",
+    nombre: "Black Opium",
+    marca: { slug: "ysl", nombre: "YSL", pais: "Francia" },
+    categoria: "diseñador",
+    concentracion: "EDP",
+    genero: "femenino",
+    familia: "Oriental Gourmand",
+    año: 2014,
+    perfumista: "Anne Flipo",
+    descripcion: "Black Opium es una fragancia sofisticada y sensual con notas de café y vainilla.",
+    imagen: "https://fimgs.net/mdimg/perfume/375x500.32697.jpg",
+    imagenes: ["https://fimgs.net/mdimg/perfume/375x500.32697.jpg"],
+    piramide: {
+      salida: [{ slug: "cafe", nombre: "Café" }],
+      corazon: [{ slug: "flor-blanca", nombre: "Flor Blanca" }],
+      fondo: [{ slug: "vainilla", nombre: "Vainilla" }]
+    },
+    acordes: [{ nombre: "Gourmand", porcentaje: 85 }],
+    metricas: { longevidad: 8.5, sillage: 8.0, precioCalidad: 7.0, rating: 4.5, totalVotos: 2100, totalReseñas: 489 },
+    ocasiones: ["noche"],
+    temporadas: ["todo_año"],
+    disponiblePY: true,
+    precioPYG: { min: 220000, max: 300000, bissoux: 260000 },
+    comunidadPY: { loTienen: 512, loQuieren: 834, loProbaron: 287 }
+  },
+  {
+    id: "frag_13",
+    slug: "luna-rossa-prada-edt",
+    nombre: "Luna Rossa",
+    marca: { slug: "prada", nombre: "Prada", pais: "Italia" },
+    categoria: "diseñador",
+    concentracion: "EDT",
+    genero: "masculino",
+    familia: "Amaderado Aromático",
+    año: 1997,
+    perfumista: "Antoine Maisondieu",
+    descripcion: "Luna Rossa es un clásico italiano con un perfil fresco y amaderado.",
+    imagen: "https://fimgs.net/mdimg/perfume/375x500.32697.jpg",
+    imagenes: ["https://fimgs.net/mdimg/perfume/375x500.32697.jpg"],
+    piramide: {
+      salida: [{ slug: "limon", nombre: "Limón" }],
+      corazon: [{ slug: "ambroxan", nombre: "Ambroxan" }],
+      fondo: [{ slug: "cedro", nombre: "Cedro" }]
+    },
+    acordes: [{ nombre: "Amaderado", porcentaje: 70 }],
+    metricas: { longevidad: 7.5, sillage: 7.0, precioCalidad: 7.5, rating: 4.3, totalVotos: 1456, totalReseñas: 334 },
+    ocasiones: ["trabajo", "casual"],
+    temporadas: ["primavera", "verano"],
+    disponiblePY: true,
+    precioPYG: { min: 180000, max: 240000, bissoux: 210000 },
+    comunidadPY: { loTienen: 378, loQuieren: 567, loProbaron: 198 }
+  },
+  {
+    id: "frag_14",
+    slug: "opium-ysl-edp",
+    nombre: "Opium",
+    marca: { slug: "ysl", nombre: "YSL", pais: "Francia" },
+    categoria: "diseñador",
+    concentracion: "EDP",
+    genero: "femenino",
+    familia: "Oriental Especiado",
+    año: 1977,
+    perfumista: "Jean-Claude Ellena",
+    descripcion: "Opium es un clásico controvertido y fascinante de YSL, con un perfil oriental profundo.",
+    imagen: "https://fimgs.net/mdimg/perfume/375x500.32697.jpg",
+    imagenes: ["https://fimgs.net/mdimg/perfume/375x500.32697.jpg"],
+    piramide: {
+      salida: [{ slug: "clavo", nombre: "Clavo" }],
+      corazon: [{ slug: "canela", nombre: "Canela" }],
+      fondo: [{ slug: "almizcle", nombre: "Almizcle" }]
+    },
+    acordes: [{ nombre: "Oriental", porcentaje: 90 }],
+    metricas: { longevidad: 9.0, sillage: 9.0, precioCalidad: 8.0, rating: 4.6, totalVotos: 2845, totalReseñas: 623 },
+    ocasiones: ["noche"],
+    temporadas: ["otoño", "invierno"],
+    disponiblePY: true,
+    precioPYG: { min: 240000, max: 320000, bissoux: 280000 },
+    comunidadPY: { loTienen: 423, loQuieren: 712, loProbaron: 289 }
   }
 ]
 

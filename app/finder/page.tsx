@@ -147,7 +147,7 @@ export default function FinderPage() {
           </p>
           <button
             onClick={() => setPaso(1)}
-            className="px-12 py-4 bg-black text-white font-sans text-[11px] tracking-[0.2em] uppercase hover:bg-[#1A1A1A] transition-colors rounded-none"
+            className="px-12 py-4 bg-black text-white font-sans text-[11px] tracking-[0.2em] uppercase hover:bg-gray-dark transition-colors rounded-none"
           >
             Iniciar Análisis
           </button>
@@ -174,7 +174,7 @@ export default function FinderPage() {
     return (
       <div className="min-h-screen bg-white pt-32 pb-24 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-20 border-b border-[#E8E8E8] pb-12">
+          <div className="text-center mb-20 border-b border-border pb-12">
             <span className="font-sans text-[11px] tracking-[0.2em] uppercase text-black border border-black px-4 py-2 mb-8 inline-block">
               Análisis Completado
             </span>
@@ -187,8 +187,8 @@ export default function FinderPage() {
                 <FragranceCard
                   fragancia={fragancia}
                 />
-                <div className="bg-[#F5F5F5] p-6 border border-[#E8E8E8]">
-                  <p className="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-4 border-b border-[#E8E8E8] pb-2">
+                <div className="bg-gray-light p-6 border border-border">
+                  <p className="font-sans text-[10px] uppercase tracking-widest text-gray-500 mb-4 border-b border-border pb-2">
                     Por qué te encantará
                   </p>
                   <ul className="text-[12px] font-sans text-black space-y-2">
@@ -202,8 +202,8 @@ export default function FinderPage() {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center pt-12 border-t border-[#E8E8E8]">
-            <Link href="/asistente" className="px-10 py-4 bg-black text-white font-sans text-[11px] tracking-[0.2em] uppercase text-center hover:bg-[#1A1A1A] transition-colors rounded-none">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center pt-12 border-t border-border">
+            <Link href="/asistente" className="px-10 py-4 bg-black text-white font-sans text-[11px] tracking-[0.2em] uppercase text-center hover:bg-gray-dark transition-colors rounded-none">
               Consultar Asistente IA
             </Link>
             <Link href="/catalogo" className="px-10 py-4 border border-black text-black font-sans text-[11px] tracking-[0.2em] uppercase text-center hover:bg-black hover:text-white transition-colors rounded-none">
@@ -231,7 +231,7 @@ export default function FinderPage() {
             <span>Fase {paso} / {total}</span>
             <span>{Math.round(progreso)}%</span>
           </div>
-          <div className="h-[1px] bg-[#E8E8E8] w-full overflow-hidden">
+          <div className="h-[1px] bg-border w-full overflow-hidden">
             <div
               className="h-full bg-black transition-all duration-500"
               style={{ width: `${progreso}%` }}
@@ -273,7 +273,7 @@ export default function FinderPage() {
                 className={`p-6 border text-center transition-all ${
                   isSelected
                     ? 'border-black bg-black text-white'
-                    : 'border-[#E8E8E8] bg-white text-black hover:border-black'
+                    : 'border-border bg-white text-black hover:border-black'
                 }`}
               >
                 <div className="font-sans text-[13px] tracking-wide uppercase">{op.label}</div>
@@ -282,7 +282,7 @@ export default function FinderPage() {
           })}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#E8E8E8] pt-8">
+        <div className="flex items-center justify-between border-t border-border pt-8">
           <button
             onClick={() => setPaso(p => Math.max(0, p - 1))}
             className="font-sans text-[11px] tracking-[0.2em] uppercase text-gray-400 hover:text-black transition-colors"
@@ -294,8 +294,8 @@ export default function FinderPage() {
             disabled={!puedeAvanzar()}
             className={`px-10 py-4 font-sans text-[11px] tracking-[0.2em] uppercase rounded-none transition-all ${
               puedeAvanzar()
-                ? 'bg-black text-white hover:bg-[#1A1A1A]'
-                : 'bg-[#F5F5F5] text-gray-400 cursor-not-allowed'
+                ? 'bg-black text-white hover:bg-gray-dark'
+                : 'bg-gray-light text-gray-400 cursor-not-allowed'
             }`}
           >
             {paso === total ? 'Finalizar' : 'Siguiente'}

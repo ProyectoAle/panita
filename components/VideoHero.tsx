@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Search } from 'lucide-react'
 
@@ -51,14 +51,14 @@ export function VideoHero({
 
       {/* ── Backdrop BISSOUX text ── */}
       <div
-        className="absolute inset-0 flex items-center justify-end pr-8 pointer-events-none select-none overflow-hidden"
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
         style={{ zIndex: 1 }}
       >
         <span
           className="font-serif font-bold text-white leading-none"
           style={{
             fontSize: 'clamp(80px, 20vw, 240px)',
-            opacity: visible ? 0.04 : 0,
+            opacity: visible ? 0.12 : 0,
             transform: visible ? 'translateX(0)' : 'translateX(60px)',
             transition: 'opacity 2s ease, transform 2s ease',
             transitionDelay: '0.8s',
@@ -70,7 +70,7 @@ export function VideoHero({
       </div>
 
       {/* ── Content ── */}
-      <div className="relative h-full flex flex-col justify-center max-w-7xl mx-auto px-8 md:px-16" style={{ zIndex: 2 }}>
+      <div className="relative h-full flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-16" style={{ zIndex: 2 }}>
 
         {/* Overline */}
         {overline && (
@@ -88,7 +88,7 @@ export function VideoHero({
         )}
 
         {/* Headline — line by line animation */}
-        <h1 className="font-serif font-light text-white leading-[1.05] mb-8" style={{ fontSize: 'clamp(48px, 7vw, 110px)' }}>
+        <h1 className="font-serif font-light text-white/70 leading-[1.05] mb-8" style={{ fontSize: 'clamp(48px, 7vw, 110px)' }}>
           {lines.map((line, i) => (
             <span key={i} className="block overflow-hidden">
               <span
@@ -109,7 +109,7 @@ export function VideoHero({
         {/* Subheadline */}
         {subheadline && (
           <p
-            className="font-sans text-[15px] text-white/60 mb-10 max-w-md leading-relaxed"
+            className="font-sans text-[13px] sm:text-[15px] text-white/60 mb-8 sm:mb-10 max-w-md leading-relaxed"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(20px)',
@@ -123,7 +123,7 @@ export function VideoHero({
 
         {/* Search bar */}
         <div
-          className="relative max-w-md group mb-10"
+          className="relative max-w-md w-full sm:w-auto group mb-8 sm:mb-10"
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? 'translateY(0)' : 'translateY(20px)',
@@ -135,7 +135,7 @@ export function VideoHero({
           <input
             type="text"
             placeholder="Buscar fragancias, notas, marcas..."
-            className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-white/40 px-12 py-3.5 focus:outline-none focus:border-white/60 transition-all font-sans text-sm rounded-none"
+            className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-white/40 px-12 py-3 sm:py-3.5 focus:outline-none focus:border-white/60 transition-all font-sans text-sm rounded-none"
           />
         </div>
 

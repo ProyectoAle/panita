@@ -11,11 +11,11 @@ interface FragranceCardProps {
 export function FragranceCard({ fragancia, matchScore }: FragranceCardProps) {
   return (
     <Link href={`/enciclopedia/fragancias/${fragancia.slug}`} className="block h-full group">
-      <div className="bg-white border border-[#E8E8E8] overflow-hidden flex flex-col h-full transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(0,0,0,0.1)]">
+      <div className="bg-white border border-border overflow-hidden flex flex-col h-full transition-all duration-400 ease-out hover:-translate-y-2 hover:shadow-[0_20px_60px_rgba(27,55,96,0.12)] hover:border-sapphire/30">
         {/* Image Container */}
-        <div className="aspect-square relative bg-white flex items-center justify-center p-6 border-b border-[#E8E8E8]">
+        <div className="aspect-square relative bg-white flex items-center justify-center p-6 border-b border-border">
           {matchScore && (
-            <div className="absolute top-3 right-3 z-20 bg-black px-3 py-1 text-white font-sans text-[10px] tracking-[0.1em] uppercase font-bold">
+            <div className="absolute top-3 right-3 z-20 bg-sapphire px-3 py-1 text-white font-sans text-[10px] tracking-[0.1em] uppercase font-bold">
               Match: {matchScore}%
             </div>
           )}
@@ -37,13 +37,13 @@ export function FragranceCard({ fragancia, matchScore }: FragranceCardProps) {
           </p>
 
           <div className="flex items-center gap-1 mb-4">
-            <Star className="w-[14px] h-[14px] fill-black text-black" />
+            <Star className="w-[14px] h-[14px] fill-sapphire text-sapphire" />
             <span className="font-sans text-sm font-medium text-black">{fragancia.metricas.rating}</span>
             <span className="font-sans text-xs text-gray-400">({fragancia.metricas.totalReseñas})</span>
           </div>
 
           <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
-            <span className="font-sans text-[10px] tracking-wider uppercase border border-black px-2 py-1 text-black">
+            <span className={`font-sans text-[10px] tracking-wider uppercase px-2 py-1 border ${fragancia.disponiblePY ? 'border-sapphire text-sapphire' : 'border-gray-mid text-gray-mid'}`}>
               {fragancia.disponiblePY ? '🇵🇾 EN PY' : 'NO DISPONIBLE'}
             </span>
             <span className="font-mono text-[16px] font-bold text-black">

@@ -2,24 +2,92 @@
 
 import { useState } from 'react'
 import { DEMO_FRAGANCIAS } from '@/lib/demo-data'
-import { getFragranceImage, HERO_IMAGES } from '@/lib/images'
+import { getFragranceImage } from '@/lib/images'
 import { CinematicHero } from '@/components/CinematicHero'
 import { ProductCard } from '@/components/ui/ProductCard'
 
-export default function CatalogoPage() {
-  const [categoria, setCategoria] = useState('Todas')
-  const productos = DEMO_FRAGANCIAS.filter(f => f.precioPYG.bissoux !== null)
+const CATEGORIAS = ['Todas', 'Diseñador', 'Nicho', 'Árabe', 'Dupe'] as const
+const GENEROS = ['Todos', 'Masculino', 'Femenino', 'Unisex'] as const
+type Categoria = (typeof CATEGORIAS)[number]
+type Genero = (typeof GENEROS)[number]
 
-  const categorias = ['Todas', 'Diseñador', 'Nicho', 'Árabe', 'Dupe']
-  
-  // Dividimos para poner el banner en el medio
-  const firstHalf = productos.slice(0, 4)
-  const secondHalf = productos.slice(4)
+const tabStyle: React.CSSProperties = {
+  fontFamily: '"Cormorant Garamond", "Cormorant", Georgia, serif',
+  letterSpacing: '0.12em',
+}
+
+function FilterTab({
+  label,
+  active,
+  onClick,
+  showDivider,
+}: {
+  label: string
+  active: boolean
+  onClick: () => void
+  showDivider?: boolean
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={tabStyle}
+      className={`relative pb-4 pt-1 px-5 text-[11px] uppercase whitespace-nowrap transition-colors duration-300 ${
+        active ? 'text-neutral-900' : 'text-neutral-400 hover:text-neutral-600'
+      }`}
+    >
+      {showDivider && (
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-1/2 -translate-y-1/2 w-px h-3 bg-neutral-200"
+          style={{ marginTop: '-4px' }}
+        />
+      )}
+      {label}
+      <span
+        aria-hidden="true"
+        style={{
+          transform: active ? 'scaleX(1)' : 'scaleX(0)',
+          transition: 'transform 0.4s cubic-bezier(0.16,1,0.3,1)',
+          transformOrigin: 'center',
+        }}
+        className="absolute bottom-0 left-0 right-0 h-px bg-neutral-900"
+      />
+    </button>
+  )
+}
+
+export default function CatalogoPage() {
+  const [categoria, setCategoria] = useState<Categoria>('Todas')
+  const [genero, setGenero] = useState<Genero>('Todos')
+
+  const categoriaMap: Record<Categoria, string | null> = {
+    Todas: null,
+    Diseñador: 'diseñador',
+    Nicho: 'nicho',
+    Árabe: 'arabe',
+    Dupe: 'dupe',
+  }
+  const generoMap: Record<Genero, string | null> = {
+    Todos: null,
+    Masculino: 'masculino',
+    Femenino: 'femenino',
+    Unisex: 'unisex',
+  }
+
+  const productos = DEMO_FRAGANCIAS.filter(f => {
+    if (f.precioPYG.bissoux === null) return false
+    const catFilter = categoriaMap[categoria]
+    if (catFilter !== null && f.categoria !== catFilter) return false
+    const genFilter = generoMap[genero]
+    if (genFilter !== null && f.genero !== genFilter) return false
+    return true
+  })
 
   return (
-    <main className="bg-white min-h-screen">
-      
-      {/* ── HERO 1 ── */}
+    <main className="bg-white text-black min-h-screen">
+
+      {/* ── HERO ── */}
       <CinematicHero
         height="80vh"
         bgColor="white"
@@ -32,78 +100,68 @@ export default function CatalogoPage() {
         productPosition="right"
       />
 
-      <div className="max-w-7xl mx-auto px-4 py-16 flex flex-col md:flex-row gap-12">
-        {/* Sidebar Sticky */}
-        <aside className="w-full md:w-[280px] shrink-0 md:sticky md:top-[100px] h-fit">
-          <h3 className="font-serif text-[24px] text-black mb-6 border-b border-[#E8E8E8] pb-4">Filtros</h3>
-          
-          <div className="mb-8">
-            <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-gray-500 mb-4">Categoría</h4>
-            <div className="space-y-3 font-sans text-[13px] text-black">
-              {categorias.map(cat => (
-                <label key={cat} className="flex items-center gap-3 cursor-pointer group">
-                  <input 
-                    type="radio" 
-                    name="categoria" 
-                    className="w-4 h-4 accent-black" 
-                    checked={categoria === cat}
-                    onChange={() => setCategoria(cat)}
-                  />
-                  <span className="group-hover:text-gray-500 transition-colors">{cat}</span>
-                </label>
-              ))}
-            </div>
-          </div>
+      {/* ── BARRA DE FILTROS ── */}
+      <div className="max-w-7xl mx-auto px-4 pt-12 pb-2">
+        <div className="flex justify-center">
+          <div className="relative flex items-end flex-wrap justify-center gap-y-0">
+            {/* línea base continua */}
+            <div className="absolute bottom-0 left-0 right-0 h-px bg-neutral-200" />
 
-          <div className="mb-8">
-             <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-gray-500 mb-4">Género</h4>
-             <div className="space-y-3 font-sans text-[13px] text-black">
-               {['Masculino', 'Femenino', 'Unisex'].map(gen => (
-                 <label key={gen} className="flex items-center gap-3 cursor-pointer group">
-                   <input type="checkbox" className="w-4 h-4 accent-black" />
-                   <span className="group-hover:text-gray-500 transition-colors">{gen}</span>
-                 </label>
-               ))}
-             </div>
-          </div>
+            {/* Grupo: CATEGORÍA */}
+            <span
+              className="pb-4 pt-1 text-[10px] uppercase text-neutral-400 mr-3 whitespace-nowrap self-end"
+              style={{ fontFamily: '"Cormorant Garamond", Georgia, serif', letterSpacing: '0.2em' }}
+            >
+              Categoría
+            </span>
 
-          <button className="w-full bg-black text-white font-sans text-[11px] tracking-[0.1em] uppercase py-3 hover:bg-[#1A1A1A] transition-colors rounded-none">
-            Aplicar Filtros
-          </button>
-        </aside>
-
-        {/* Main Area */}
-        <div className="flex-1 flex flex-col gap-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {firstHalf.map(f => (
-              <ProductCard key={f.id} fragancia={f} />
+            {CATEGORIAS.map((cat, i) => (
+              <FilterTab
+                key={cat}
+                label={cat}
+                active={categoria === cat}
+                onClick={() => setCategoria(cat)}
+                showDivider={i > 0}
+              />
             ))}
-          </div>
 
-          {/* ── BANNER INTERMEDIO ── */}
-          <div className="my-8">
-            <CinematicHero
-              height="50vh"
-              bgColor="white"
-              productImage={getFragranceImage('Good Girl', 'Carolina Herrera', '800x800')}
-              productSize={300}
-              backdropText="BISSOUX"
-              overline="CIUDAD DEL ESTE · PARAGUAY"
-              headline={"Originales\ngarantizados."}
-              ctaText="Sobre nosotros"
-              ctaHref="/sobre-nosotros"
-              ctaStyle="outline-black"
-              textPosition="left"
-              productPosition="right"
-            />
-          </div>
+            {/* Separador de grupo */}
+            <span aria-hidden="true" className="mx-6 pb-4 self-end text-neutral-300 text-sm select-none">|</span>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {secondHalf.map(f => (
-              <ProductCard key={f.id} fragancia={f} />
+            {/* Grupo: GÉNERO */}
+            <span
+              className="pb-4 pt-1 text-[10px] uppercase text-neutral-400 mr-3 whitespace-nowrap self-end"
+              style={{ fontFamily: '"Cormorant Garamond", Georgia, serif', letterSpacing: '0.2em' }}
+            >
+              Género
+            </span>
+
+            {GENEROS.map((gen, i) => (
+              <FilterTab
+                key={gen}
+                label={gen}
+                active={genero === gen}
+                onClick={() => setGenero(gen)}
+                showDivider={i > 0}
+              />
             ))}
           </div>
         </div>
+      </div>
+
+      {/* ── GRID DE PRODUCTOS ── */}
+      <div className="max-w-7xl mx-auto px-4 py-16">
+        {productos.length === 0 ? (
+          <p className="text-center text-neutral-400 text-sm tracking-widest uppercase py-24" style={tabStyle}>
+            Sin resultados para esta selección
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {productos.map(f => (
+              <ProductCard key={f.id} fragancia={f} />
+            ))}
+          </div>
+        )}
       </div>
     </main>
   )
