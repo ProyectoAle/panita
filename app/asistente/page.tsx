@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { DEMO_FRAGANCIAS } from '@/lib/demo-data'
 import { formatPYG } from '@/lib/utils'
@@ -41,43 +41,16 @@ function getRecomendaciones(query: string) {
   return [...DEMO_FRAGANCIAS].sort((a, b) => b.metricas.rating - a.metricas.rating).slice(0, 3)
 }
 
-export default function AsistentePage() {
-  const [messages, setMessages] = useState<Message[]>([MSG_INICIAL])
-  const [input, setInput] = useState('')
-  const [typing, setTyping] = useState(false)
-  const [recomendaciones, setRecomendaciones] = useState<typeof DEMO_FRAGANCIAS>([])
-  const [activeTab, setActiveTab] = useState<'chat' | 'resultados'>('chat')
-  const bottomRef = useRef<HTMLDivElement>(null)
+interface ChatPanelProps {
+  messages: Message[]
+  input: string
+  setInput: (value: string) => void
+  typing: boolean
+  enviar: (texto: string) => void
+}
 
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, typing])
-
-  function enviar(texto: string) {
-    if (!texto.trim()) return
-    const userMsg: Message = { role: 'user', text: texto }
-    setMessages(m => [...m, userMsg])
-    setInput('')
-    setTyping(true)
-
-    setTimeout(() => {
-      const recs = getRecomendaciones(texto)
-      const botMsg: Message = {
-        role: 'bot',
-        text: 'Basado en tu consulta, te recomiendo estas opciones:',
-        cards: recs,
-      }
-      setMessages(m => [...m, botMsg])
-      setRecomendaciones(prev => {
-        const slugs = new Set(prev.map(f => f.slug))
-        return [...prev, ...recs.filter(f => !slugs.has(f.slug))]
-      })
-      setTyping(false)
-      setActiveTab('resultados')
-    }, 1500)
-  }
-
-  const ChatPanel = () => (
+function ChatPanel({ messages, input, setInput, typing, enviar }: ChatPanelProps) {
+  return (
     <div className="flex flex-col h-full bg-white border border-border">
       {/* Header */}
       <div className="flex items-center gap-4 p-6 border-b border-border bg-gray-light">
@@ -140,8 +113,6 @@ export default function AsistentePage() {
             </div>
           </div>
         )}
-
-        <div ref={bottomRef} />
       </div>
 
       {/* Sugerencias */}
@@ -168,7 +139,7 @@ export default function AsistentePage() {
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(input) } }}
             placeholder="Escribe un mensaje..."
             rows={1}
-            className="flex-1 border border-border bg-white px-4 py-4 font-sans text-[13px] text-black placeholder:text-gray-400 focus:outline-none focus:border-black resize-none rounded-none"
+            className="flex-1 border border-border bg-white px-4 py-4 font-sans text-[13px] text-black placeholder:text-gray-400 focus:outline-none focus:border-black resize-none rounded-none max-h-32 overflow-y-auto"
           />
           <button
             onClick={() => enviar(input)}
@@ -181,6 +152,38 @@ export default function AsistentePage() {
       </div>
     </div>
   )
+}
+
+export default function AsistentePage() {
+  const [messages, setMessages] = useState<Message[]>([MSG_INICIAL])
+  const [input, setInput] = useState('')
+  const [typing, setTyping] = useState(false)
+  const [recomendaciones, setRecomendaciones] = useState<typeof DEMO_FRAGANCIAS>([])
+  const [activeTab, setActiveTab] = useState<'chat' | 'resultados'>('chat')
+
+  function enviar(texto: string) {
+    if (!texto.trim()) return
+    const userMsg: Message = { role: 'user', text: texto }
+    setMessages(m => [...m, userMsg])
+    setInput('')
+    setTyping(true)
+
+    setTimeout(() => {
+      const recs = getRecomendaciones(texto)
+      const botMsg: Message = {
+        role: 'bot',
+        text: 'Basado en tu consulta, te recomiendo estas opciones:',
+        cards: recs,
+      }
+      setMessages(m => [...m, botMsg])
+      setRecomendaciones(prev => {
+        const slugs = new Set(prev.map(f => f.slug))
+        return [...prev, ...recs.filter(f => !slugs.has(f.slug))]
+      })
+      setTyping(false)
+      setActiveTab('resultados')
+    }, 1500)
+  }
 
   const ResultadosPanel = () => (
     <div className="h-full overflow-y-auto p-6 bg-white border-l border-border">
@@ -244,7 +247,7 @@ export default function AsistentePage() {
         {/* Desktop: split panel | Mobile: tabs */}
         <div className="flex-1 grid md:grid-cols-[3fr_2fr] gap-0 min-h-[600px] h-[calc(100vh-200px)]">
           <div className={`${activeTab === 'chat' ? 'block' : 'hidden md:block'} h-full`}>
-            <ChatPanel />
+            <ChatPanel messages={messages} input={input} setInput={setInput} typing={typing} enviar={enviar} />
           </div>
           <div className={`${activeTab === 'resultados' ? 'block' : 'hidden md:block'} h-full`}>
             <ResultadosPanel />

@@ -70,7 +70,7 @@ export function VideoHero({
       </div>
 
       {/* ── Content ── */}
-      <div className="relative h-full flex flex-col justify-center max-w-7xl mx-auto px-8 md:px-16" style={{ zIndex: 2 }}>
+      <div className="relative h-full flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-8 md:px-12 lg:px-16" style={{ zIndex: 2 }}>
 
         {/* Overline */}
         {overline && (
@@ -109,7 +109,7 @@ export function VideoHero({
         {/* Subheadline */}
         {subheadline && (
           <p
-            className="font-sans text-[15px] text-white/60 mb-10 max-w-md leading-relaxed"
+            className="font-sans text-[13px] sm:text-[15px] text-white/60 mb-8 sm:mb-10 max-w-md leading-relaxed"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? 'translateY(0)' : 'translateY(20px)',
@@ -123,7 +123,7 @@ export function VideoHero({
 
         {/* Search bar */}
         <div
-          className="relative max-w-md group mb-10"
+          className="relative max-w-md w-full sm:w-auto group mb-8 sm:mb-10"
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? 'translateY(0)' : 'translateY(20px)',
@@ -135,7 +135,7 @@ export function VideoHero({
           <input
             type="text"
             placeholder="Buscar fragancias, notas, marcas..."
-            className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-white/40 px-12 py-3.5 focus:outline-none focus:border-white/60 transition-all font-sans text-sm rounded-none"
+            className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder:text-white/40 px-12 py-3 sm:py-3.5 focus:outline-none focus:border-white/60 transition-all font-sans text-sm rounded-none"
           />
         </div>
 

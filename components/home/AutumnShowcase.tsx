@@ -13,12 +13,12 @@ export function AutumnShowcase({ fragancias }: AutumnShowcaseProps) {
       <div className="max-w-7xl mx-auto px-4">
 
         {/* Header */}
-        <div className="flex justify-between items-end mb-8">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 sm:gap-0 mb-8">
           <div>
             <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-gray-mid mb-2">
               Paraguay · Otoño 2025
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl text-black leading-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-black leading-tight">
               La estación del ámbar.
             </h2>
             <p className="font-sans text-[12px] text-gray-mid mt-2">
@@ -27,7 +27,7 @@ export function AutumnShowcase({ fragancias }: AutumnShowcaseProps) {
           </div>
           <Link
             href="/enciclopedia"
-            className="font-sans text-xs text-sapphire border-b border-sapphire pb-0.5 hover:text-sapphire-mid transition-colors shrink-0"
+            className="font-sans text-xs text-sapphire border-b border-sapphire pb-0.5 hover:text-sapphire-mid transition-colors shrink-0 w-fit"
           >
             Ver catálogo
           </Link>

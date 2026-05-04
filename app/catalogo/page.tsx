@@ -85,7 +85,7 @@ export default function CatalogoPage() {
   })
 
   return (
-    <main className="bg-transparent min-h-screen">
+    <main className="bg-white text-black min-h-screen">
 
       {/* ── HERO ── */}
       <CinematicHero

@@ -27,11 +27,11 @@ export default function Home() {
       <TrustStrip />
 
       {/* SEPARADOR 1: CITA EDITORIAL */}
-      <section className="py-24 bg-white text-center px-4">
-        <p className="font-serif italic text-2xl md:text-4xl text-black max-w-3xl mx-auto leading-relaxed">
+      <section className="py-16 sm:py-20 md:py-24 bg-white text-center px-4">
+        <p className="font-serif italic text-xl sm:text-2xl md:text-4xl text-black max-w-3xl mx-auto leading-relaxed">
           "El perfume es la forma más intensa del recuerdo."
         </p>
-        <span className="block mt-6 font-sans text-xs uppercase tracking-widest text-gray-mid">
+        <span className="block mt-4 sm:mt-6 font-sans text-xs uppercase tracking-widest text-gray-mid">
           — Jean Paul Guerlain
         </span>
       </section>

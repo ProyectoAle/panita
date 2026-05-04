@@ -17,7 +17,7 @@ function CategoryPanel({ href, ariaLabel, bgImage, bgPosition, backdrop, label, 
     <Link
       href={href}
       aria-label={ariaLabel}
-      className={`relative flex-1 group overflow-hidden ${isLast ? '' : 'border-r border-white/10'} transition-[flex] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:flex-[1.5]`}
+      className={`relative flex-1 group overflow-hidden h-[50vh] sm:h-[60vh] md:h-auto ${isLast ? '' : 'border-r border-b sm:border-b-0 sm:border-r border-white/10'} transition-[flex] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] md:hover:flex-[1.5]`}
     >
       <div
         role="presentation"
@@ -35,7 +35,7 @@ function CategoryPanel({ href, ariaLabel, bgImage, bgPosition, backdrop, label, 
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="w-48 relative z-20 mb-8 transition-transform duration-700 group-hover:-translate-y-4 drop-shadow-2xl"
+            className="w-32 sm:w-40 md:w-48 relative z-20 mb-6 sm:mb-8 transition-transform duration-700 md:group-hover:-translate-y-4 drop-shadow-2xl"
           />
         )}
         <span className="font-sans text-[11px] tracking-[0.3em] text-white border border-white/40 px-6 py-2 uppercase relative z-20">
@@ -48,7 +48,7 @@ function CategoryPanel({ href, ariaLabel, bgImage, bgPosition, backdrop, label, 
 
 export function CategoryPanels() {
   return (
-    <section aria-labelledby="categorias-heading" className="h-[70vh] w-full flex flex-col md:flex-row bg-black">
+    <section aria-labelledby="categorias-heading" className="w-full flex flex-col md:flex-row md:h-[70vh] bg-black">
       <h2 id="categorias-heading" className="sr-only">Categorías de fragancias</h2>
       <CategoryPanel
         href="/enciclopedia?categoria=diseñador"

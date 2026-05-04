@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function EnciclopediaPage() {
   return (
-    <main className="bg-transparent min-h-screen">
+    <main className="bg-white text-black min-h-screen">
       <CinematicHero
         height="80vh"
         bgColor="white"
